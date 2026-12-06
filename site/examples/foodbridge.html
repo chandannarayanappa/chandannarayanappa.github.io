@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodBridge example · Chandan Narayanappa</title><link rel="stylesheet" href="../style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'"></head>
+<body><main class="wrap report"><a href="../#projects">← All projects</a><h1>FoodBridge</h1><p>Allocate surplus food against recipient capacity, time windows and cold-chain constraints.</p>
+<h2>Synthetic example result</h2><pre>{
+  &quot;allocated_meals&quot;: 120,
+  &quot;unallocated_meals&quot;: 5,
+  &quot;meal_travel_minutes&quot;: 2310,
+  &quot;allocations&quot;: [
+    {
+      &quot;donation&quot;: &quot;Bakery B&quot;,
+      &quot;recipient&quot;: &quot;Neighborhood Pantry&quot;,
+      &quot;meals&quot;: 45,
+      &quot;depart&quot;: 45,
+      &quot;arrive&quot;: 63,
+      &quot;travel_minutes&quot;: 18
+    },
+    {
+      &quot;donation&quot;: &quot;Market A&quot;,
+      &quot;recipient&quot;: &quot;Community Kitchen&quot;,
+      &quot;meals&quot;: 75,
+      &quot;depart&quot;: 70,
+      &quot;arrive&quot;: 90,
+      &quot;travel_minutes&quot;: 20
+    }
+  ],
+  &quot;unallocated&quot;: [
+    {
+      &quot;donation&quot;: &quot;Market A&quot;,
+      &quot;meals&quot;: 5
+    }
+  ],
+  &quot;unfilled&quot;: [
+    {
+      &quot;recipient&quot;: &quot;Neighborhood Pantry&quot;,
+      &quot;meals&quot;: 15
+    }
+  ],
+  &quot;excluded_routes&quot;: [
+    {
+      &quot;donation&quot;: &quot;Market A&quot;,
+      &quot;recipient&quot;: &quot;Neighborhood Pantry&quot;,
+      &quot;reason&quot;: &quot;cold-chain requirement not satisfied&quot;
+    }
+  ]
+}</pre>
+<details><summary>Show example input</summary><pre>{
+  &quot;buffer_minutes&quot;: 15,
+  &quot;donations&quot;: [
+    {&quot;id&quot;:&quot;Market A&quot;,&quot;meals&quot;:80,&quot;ready&quot;:60,&quot;expires&quot;:240,&quot;cold&quot;:true},
+    {&quot;id&quot;:&quot;Bakery B&quot;,&quot;meals&quot;:45,&quot;ready&quot;:45,&quot;expires&quot;:360,&quot;cold&quot;:false}
+  ],
+  &quot;recipients&quot;: [
+    {&quot;id&quot;:&quot;Community Kitchen&quot;,&quot;capacity&quot;:75,&quot;opens&quot;:90,&quot;closes&quot;:180,&quot;cold&quot;:true},
+    {&quot;id&quot;:&quot;Neighborhood Pantry&quot;,&quot;capacity&quot;:60,&quot;opens&quot;:60,&quot;closes&quot;:250,&quot;cold&quot;:false}
+  ],
+  &quot;routes&quot;: [
+    {&quot;donation&quot;:&quot;Market A&quot;,&quot;recipient&quot;:&quot;Community Kitchen&quot;,&quot;minutes&quot;:20,&quot;refrigerated&quot;:true},
+    {&quot;donation&quot;:&quot;Market A&quot;,&quot;recipient&quot;:&quot;Neighborhood Pantry&quot;,&quot;minutes&quot;:10,&quot;refrigerated&quot;:false},
+    {&quot;donation&quot;:&quot;Bakery B&quot;,&quot;recipient&quot;:&quot;Community Kitchen&quot;,&quot;minutes&quot;:12},
+    {&quot;donation&quot;:&quot;Bakery B&quot;,&quot;recipient&quot;:&quot;Neighborhood Pantry&quot;,&quot;minutes&quot;:18}
+  ]
+}</pre></details></main></body></html>

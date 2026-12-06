@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivicLens example · Chandan Narayanappa</title><link rel="stylesheet" href="../style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'"></head>
+<body><main class="wrap report"><a href="../#projects">← All projects</a><h1>CivicLens</h1><p>Reconcile proposed and actual spending by public budget category.</p>
+<h2>Synthetic example result</h2><pre>[
+  {
+    &quot;Category&quot;: &quot;Library programs&quot;,
+    &quot;Planned cents&quot;: 120000,
+    &quot;Actual cents&quot;: 114000,
+    &quot;Variance cents&quot;: -6000,
+    &quot;Variance percent&quot;: -5.0
+  },
+  {
+    &quot;Category&quot;: &quot;Street maintenance&quot;,
+    &quot;Planned cents&quot;: 650000,
+    &quot;Actual cents&quot;: 710000,
+    &quot;Variance cents&quot;: 60000,
+    &quot;Variance percent&quot;: 9.23
+  }
+]</pre>
+<details><summary>Show example input</summary><pre>{
+  &quot;budget&quot;: [
+    {
+      &quot;category&quot;: &quot;Library programs&quot;,
+      &quot;planned_cents&quot;: 120000,
+      &quot;actual_cents&quot;: 114000
+    },
+    {
+      &quot;category&quot;: &quot;Street maintenance&quot;,
+      &quot;planned_cents&quot;: 650000,
+      &quot;actual_cents&quot;: 710000
+    }
+  ]
+}</pre></details></main></body></html>

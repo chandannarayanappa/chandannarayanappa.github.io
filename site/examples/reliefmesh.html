@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReliefMesh example · Chandan Narayanappa</title><link rel="stylesheet" href="../style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'"></head>
+<body><main class="wrap report"><a href="../#projects">← All projects</a><h1>ReliefMesh</h1><p>Compare relief inventory with reported needs by site and supply.</p>
+<h2>Synthetic example result</h2><pre>[
+  {
+    &quot;Site&quot;: &quot;North Hub&quot;,
+    &quot;Supply&quot;: &quot;Water cases&quot;,
+    &quot;Stock&quot;: 24,
+    &quot;Need&quot;: 30,
+    &quot;Shortfall&quot;: 6,
+    &quot;Surplus&quot;: 0
+  },
+  {
+    &quot;Site&quot;: &quot;South Hub&quot;,
+    &quot;Supply&quot;: &quot;Blankets&quot;,
+    &quot;Stock&quot;: 12,
+    &quot;Need&quot;: 8,
+    &quot;Shortfall&quot;: 0,
+    &quot;Surplus&quot;: 4
+  }
+]</pre>
+<details><summary>Show example input</summary><pre>{
+  &quot;stock&quot;: [
+    {
+      &quot;site&quot;: &quot;North Hub&quot;,
+      &quot;supply&quot;: &quot;Water cases&quot;,
+      &quot;units&quot;: 24
+    },
+    {
+      &quot;site&quot;: &quot;South Hub&quot;,
+      &quot;supply&quot;: &quot;Blankets&quot;,
+      &quot;units&quot;: 12
+    }
+  ],
+  &quot;needs&quot;: [
+    {
+      &quot;site&quot;: &quot;North Hub&quot;,
+      &quot;supply&quot;: &quot;Water cases&quot;,
+      &quot;units&quot;: 30
+    },
+    {
+      &quot;site&quot;: &quot;South Hub&quot;,
+      &quot;supply&quot;: &quot;Blankets&quot;,
+      &quot;units&quot;: 8
+    }
+  ]
+}</pre></details></main></body></html>

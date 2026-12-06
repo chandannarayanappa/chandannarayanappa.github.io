@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarbonWise example · Chandan Narayanappa</title><link rel="stylesheet" href="../style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'"></head>
+<body><main class="wrap report"><a href="../#projects">← All projects</a><h1>CarbonWise</h1><p>Compare baseline and alternative emissions using your own factors.</p>
+<h2>Synthetic example result</h2><pre>[
+  {
+    &quot;Activity&quot;: &quot;Electricity (kWh)&quot;,
+    &quot;Baseline kg CO₂e&quot;: 320.0,
+    &quot;Alternative kg CO₂e&quot;: 240.0,
+    &quot;Reduction kg CO₂e&quot;: 80.0
+  },
+  {
+    &quot;Activity&quot;: &quot;Travel (km)&quot;,
+    &quot;Baseline kg CO₂e&quot;: 18.0,
+    &quot;Alternative kg CO₂e&quot;: 26.4,
+    &quot;Reduction kg CO₂e&quot;: -8.4
+  },
+  {
+    &quot;Activity&quot;: &quot;Total&quot;,
+    &quot;Baseline kg CO₂e&quot;: 338.0,
+    &quot;Alternative kg CO₂e&quot;: 266.4,
+    &quot;Reduction kg CO₂e&quot;: 71.6
+  }
+]</pre>
+<details><summary>Show example input</summary><pre>{
+  &quot;activities&quot;: [
+    {
+      &quot;activity&quot;: &quot;Electricity&quot;,
+      &quot;unit&quot;: &quot;kWh&quot;,
+      &quot;baseline&quot;: 800,
+      &quot;alternative&quot;: 600,
+      &quot;kg_per_unit&quot;: 0.4
+    },
+    {
+      &quot;activity&quot;: &quot;Travel&quot;,
+      &quot;unit&quot;: &quot;km&quot;,
+      &quot;baseline&quot;: 150,
+      &quot;alternative&quot;: 220,
+      &quot;kg_per_unit&quot;: 0.12
+    }
+  ]
+}</pre></details></main></body></html>

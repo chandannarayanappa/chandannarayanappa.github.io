@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessCheck example · Chandan Narayanappa</title><link rel="stylesheet" href="../style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'"></head>
+<body><main class="wrap report"><a href="../#projects">← All projects</a><h1>AccessCheck</h1><p>Identify potential accessibility barriers in static HTML without uploading content.</p>
+<h2>Synthetic example result</h2><pre>{
+  &quot;summary&quot;: {
+    &quot;errors&quot;: 5,
+    &quot;review&quot;: 1,
+    &quot;elements&quot;: 12
+  },
+  &quot;findings&quot;: [
+    {
+      &quot;rule&quot;: &quot;document-lang&quot;,
+      &quot;line&quot;: 2,
+      &quot;element&quot;: &quot;html&quot;,
+      &quot;severity&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;Declare the document language on the html element.&quot;
+    },
+    {
+      &quot;rule&quot;: &quot;image-alt&quot;,
+      &quot;line&quot;: 6,
+      &quot;element&quot;: &quot;img&quot;,
+      &quot;severity&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;Provide an alt attribute; use empty alt only for decorative images.&quot;
+    },
+    {
+      &quot;rule&quot;: &quot;heading-order&quot;,
+      &quot;line&quot;: 7,
+      &quot;element&quot;: &quot;h3&quot;,
+      &quot;severity&quot;: &quot;review&quot;,
+      &quot;message&quot;: &quot;Review skipped heading levels and document structure.&quot;
+    },
+    {
+      &quot;rule&quot;: &quot;form-label&quot;,
+      &quot;line&quot;: 8,
+      &quot;element&quot;: &quot;input&quot;,
+      &quot;severity&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;Provide an associated label or accessible name; placeholder alone is insufficient.&quot;
+    },
+    {
+      &quot;rule&quot;: &quot;control-name&quot;,
+      &quot;line&quot;: 9,
+      &quot;element&quot;: &quot;button&quot;,
+      &quot;severity&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;Provide an accessible name for this interactive element.&quot;
+    },
+    {
+      &quot;rule&quot;: &quot;iframe-title&quot;,
+      &quot;line&quot;: 11,
+      &quot;element&quot;: &quot;iframe&quot;,
+      &quot;severity&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;Provide a descriptive iframe title or accessible name.&quot;
+    }
+  ],
+  &quot;limitations&quot;: &quot;Static source triage only: does not evaluate rendered CSS, JavaScript, keyboard behavior, contrast, or complete accessible-name computation. Manual review required.&quot;
+}</pre>
+<details><summary>Show example input</summary><pre>&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Community services&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Find local services&lt;/h1&gt;
+&lt;img src=&quot;map.png&quot;&gt;
+&lt;h3&gt;Contact a volunteer&lt;/h3&gt;
+&lt;input placeholder=&quot;Your email&quot; type=&quot;email&quot;&gt;
+&lt;button&gt;&lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;/button&gt;
+&lt;a href=&quot;/hours&quot;&gt;Hours and directions&lt;/a&gt;
+&lt;iframe src=&quot;/map&quot;&gt;&lt;/iframe&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details></main></body></html>
