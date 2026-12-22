@@ -1,0 +1,24 @@
+identity	Login loops after SSO
+identity	Password reset link has expired
+identity	API rejects my OAuth token
+identity	MFA code fails
+payments	Checkout shows payment timeout
+payments	Card refund still pending
+payments	Invoice has duplicate charge
+payments	My bank shows two debits
+storage	Postgres query blocked by locks
+storage	Database replica shows lag
+storage	SQL queries suddenly slow
+storage	Too many connections to database
+messaging	Messages delayed in queue
+messaging	Growing topic consumer lag
+messaging	Subscription missing events
+messaging	Worker idle with large backlog
+review	Please order a new desk
+review	Login and payment both fail
+review	Laptop screen broken
+review	Queue backlog and database locks
+review	Can I take Friday off
+review	Please help
+review	Office lights flickering
+review	Payroll portal password reset

@@ -1,0 +1,30 @@
+{
+  "margin": 0.15,
+  "total": 12,
+  "routed": 8,
+  "correct_routes": 6,
+  "coverage": 0.667,
+  "precision": 0.75,
+  "errors": [
+    {
+      "expected": "identity",
+      "predicted": "review",
+      "ticket": "Cannot sign in after password change"
+    },
+    {
+      "expected": "payments",
+      "predicted": "review",
+      "ticket": "Refund pending for cancelled purchase"
+    },
+    {
+      "expected": "review",
+      "predicted": "identity",
+      "ticket": "Password reset for payroll"
+    },
+    {
+      "expected": "review",
+      "predicted": "payments",
+      "ticket": "SQL timeout and checkout payment errors"
+    }
+  ]
+}

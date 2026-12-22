@@ -1,0 +1,32 @@
+identity	Login fails after password reset
+identity	Expired token causes unauthorized API request
+identity	SSO redirects back to login screen
+identity	Password reset email never arrives
+identity	MFA verification code rejected during login
+identity	Sign in fails with invalid token
+identity	OAuth access token expired immediately
+identity	Account locked after repeated password attempts
+payments	Card charged twice for the same order
+payments	Refund pending after order cancellation
+payments	Checkout fails with card declined
+payments	Payment captured but receipt missing
+payments	Duplicate payment posted on invoice
+payments	Refund missing from card statement
+payments	Payment gateway timeout at checkout
+payments	Charge appears twice on bank statement
+storage	Database connection pool exhausted
+storage	Slow SQL queries after index change
+storage	Replica lag increasing after database migration
+storage	Postgres reports too many connections
+storage	Database disk space nearly full
+storage	Write transactions blocked by database locks
+storage	SQL query timeout on read replica
+storage	Postgres connection pool wait time rising
+messaging	Queue backlog growing while consumers are idle
+messaging	Consumer lag increasing on topic
+messaging	Messages stuck in dead letter queue
+messaging	Worker stopped polling queue after deployment
+messaging	Consumer processed duplicate events
+messaging	Queue message delivery delayed
+messaging	Events missing from subscription
+messaging	Topic partition has no active consumer

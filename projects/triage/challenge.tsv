@@ -1,0 +1,12 @@
+identity	Cannot sign in after password change
+identity	SSO login redirects repeatedly
+payments	Refund pending for cancelled purchase
+payments	Duplicate card payment on statement
+storage	Database disk full again
+storage	Postgres locks blocked write transactions
+messaging	Queue workers stopped polling
+messaging	Dead letter queue growing
+review	Conference room needs new screen
+review	Where is the cafeteria
+review	Password reset for payroll
+review	SQL timeout and checkout payment errors

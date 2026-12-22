@@ -1,0 +1,47 @@
+[
+  {
+    "margin": 0.05,
+    "total": 24,
+    "routed": 15,
+    "correct_routes": 15,
+    "coverage": 0.625,
+    "precision": 1.0,
+    "errors": [
+      {
+        "expected": "payments",
+        "predicted": "review",
+        "ticket": "My bank shows two debits"
+      }
+    ]
+  },
+  {
+    "margin": 0.15,
+    "total": 24,
+    "routed": 15,
+    "correct_routes": 15,
+    "coverage": 0.625,
+    "precision": 1.0,
+    "errors": [
+      {
+        "expected": "payments",
+        "predicted": "review",
+        "ticket": "My bank shows two debits"
+      }
+    ]
+  },
+  {
+    "margin": 0.3,
+    "total": 24,
+    "routed": 15,
+    "correct_routes": 15,
+    "coverage": 0.625,
+    "precision": 1.0,
+    "errors": [
+      {
+        "expected": "payments",
+        "predicted": "review",
+        "ticket": "My bank shows two debits"
+      }
+    ]
+  }
+]

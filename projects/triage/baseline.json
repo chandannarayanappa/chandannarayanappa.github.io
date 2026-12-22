@@ -1,0 +1,77 @@
+[
+  {
+    "margin": 0.05,
+    "total": 24,
+    "routed": 19,
+    "correct_routes": 16,
+    "coverage": 0.792,
+    "precision": 0.842,
+    "errors": [
+      {
+        "expected": "review",
+        "predicted": "payments",
+        "ticket": "Please order a new desk"
+      },
+      {
+        "expected": "review",
+        "predicted": "identity",
+        "ticket": "Laptop screen broken"
+      },
+      {
+        "expected": "review",
+        "predicted": "identity",
+        "ticket": "Payroll portal password reset"
+      }
+    ]
+  },
+  {
+    "margin": 0.15,
+    "total": 24,
+    "routed": 19,
+    "correct_routes": 16,
+    "coverage": 0.792,
+    "precision": 0.842,
+    "errors": [
+      {
+        "expected": "review",
+        "predicted": "payments",
+        "ticket": "Please order a new desk"
+      },
+      {
+        "expected": "review",
+        "predicted": "identity",
+        "ticket": "Laptop screen broken"
+      },
+      {
+        "expected": "review",
+        "predicted": "identity",
+        "ticket": "Payroll portal password reset"
+      }
+    ]
+  },
+  {
+    "margin": 0.3,
+    "total": 24,
+    "routed": 17,
+    "correct_routes": 15,
+    "coverage": 0.708,
+    "precision": 0.882,
+    "errors": [
+      {
+        "expected": "payments",
+        "predicted": "review",
+        "ticket": "My bank shows two debits"
+      },
+      {
+        "expected": "review",
+        "predicted": "payments",
+        "ticket": "Please order a new desk"
+      },
+      {
+        "expected": "review",
+        "predicted": "identity",
+        "ticket": "Payroll portal password reset"
+      }
+    ]
+  }
+]

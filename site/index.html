@@ -11,30 +11,68 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap bar">
-    <a class="wordmark" href="./">Chandan Narayanappa</a>
-    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="https://github.com/chandannarayanappa">GitHub ↗</a></nav>
+    <a class="wordmark" href="./" aria-label="Chandan Narayanappa home">CN<span>.</span></a>
+    <nav aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="https://github.com/chandannarayanappa">GitHub ↗</a></nav>
   </header>
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="intro">
-      <div><p class="eyebrow">SOFTWARE ENGINEER · SEATTLE</p><h1 id="intro">Chandan<br>Narayanappa</h1>
-      <p class="lede">I build distributed services and help teams move critical workloads safely. My work spans Java, AWS, event-driven data systems, and practical AI tooling.</p>
-      <a class="action" href="#projects">Explore projects ↓</a></div>
-      <aside class="interests" aria-label="Engineering focus"><p>Engineering focus</p><ul><li>Distributed systems</li><li>Data consistency</li><li>Service modernization</li></ul></aside>
+      <div>
+        <p class="eyebrow">Software engineer · Seattle, WA</p>
+        <h1 id="intro">Chandan<br>Narayanappa</h1>
+        <p class="lede">I build distributed systems in Java on AWS. At Credit Acceptance, I help move lending applications to new infrastructure while dealers keep working.</p>
+        <a class="action" href="#projects">Explore projects ↓</a>
+      </div>
+      <aside aria-label="Deployment time comparison">
+        <p class="topic">Deployment time</p>
+        <strong>90+ → 35 <small>min</small></strong>
+        <div class="chart" aria-hidden="true"><i></i><i></i></div>
+        <p>Two applications moved from WebLogic to Tomcat with zero downtime.</p>
+        <a href="#experience">How we made the switch ↓</a>
+      </aside>
+    </section>
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="section-head"><h2 id="experience-title">Engineering experience</h2></div>
+      <div class="work">
+        <div><h3>Credit Acceptance</h3><p>Software Development Engineer II<br>2025 – present</p></div>
+        <div>
+          <h3>Moving two applications off WebLogic</h3>
+          <p>I coordinated the rollout across roughly ten teams. We moved messaging to ActiveMQ, replaced server-managed connection pools and tested the new Tomcat deployments in stages. The cutover took place without interrupting service.</p>
+          <h3>Keeping rollback safe</h3>
+          <p>During a phased migration, either system could receive an update. I built two-way synchronization using Amazon SQS and PostgreSQL. When we moved traffic back, the old service could reuse existing credit reports. Idempotent consumers kept retried messages from creating duplicate records.</p>
+        </div>
+      </div>
+      <div class="work">
+        <h3>Earlier work &amp; education</h3>
+        <p>I worked on search and grocery services at Walmart and diagnostic reporting at Philips. At the University of Utah, I earned an MS in Computer Science and was a teaching assistant for senior capstone and data analysis.</p>
+      </div>
     </section>
     <section id="projects" aria-labelledby="project-title">
-      <div class="section-head"><h2 id="project-title">Open-source projects</h2><p>Each sample report uses synthetic inputs.</p></div>
+      <div class="section-head"><h2 id="project-title">Backend projects</h2><p>Local experiments · Synthetic data</p></div>
       <div class="grid">
-        <article><p class="topic">Food recovery</p><h3>FoodBridge</h3><p>Match surplus food against recipient capacity, delivery windows, and cold-chain requirements.</p><a href="https://github.com/chandannarayanappa/foodbridge">Source on GitHub</a><a href="examples/foodbridge.html">View FoodBridge example →</a></article>
-        <article><p class="topic">Web accessibility</p><h3>AccessCheck</h3><p>Find potential accessibility barriers in static HTML and review remediation suggestions.</p><a href="https://github.com/chandannarayanappa/accesscheck">Source on GitHub</a><a href="examples/accesscheck.html">View AccessCheck example →</a></article>
+        <article><p class="topic">Distributed systems · SQLite</p><h3>Relay</h3>
+          <p>Compare a store stock export with an online catalog before selling more than you have.</p>
+          <p>What happens when a replica saves a write but its reply never arrives? I built a transactional outbox and a versioned inventory replica, then dropped the first acknowledgement.</p>
+          <details><summary>Follow the retry</summary><p>Three updates set stock to 8, 11 and 14 units. The first response disappeared. When the worker retried that update, the replica recognized the event ID and kept 14 units. A version check also protects against late events it has never seen.</p></details>
+          <a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/relay">Run Relay with sample data →</a>
+        </article>
+        <article><p class="topic">Machine learning · scikit-learn</p><h3>Triage</h3>
+          <p>Turn a CSV export into a queue that puts ambiguous tickets first. An analyst approves every assignment.</p>
+          <p>I trained an incident classifier that shows similar tickets and defers uncertain cases. A desk order taught me how easily a single word can send a ticket to payments.</p>
+          <details><summary>See the evaluation</summary><p>On 12 fresh synthetic cases, the model recommended a team for eight and got six right. It deferred four. Payroll password resets and incidents spanning multiple teams still need human judgment.</p></details>
+          <a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/triage">Run Triage with sample data →</a>
+        </article>
+      </div>
+      <div class="section-head"><h2>Open-source projects</h2><p>Python tools · Synthetic examples</p></div>
+      <div class="grid">
+        <article><p class="topic">Food recovery · Optimization</p><h3>FoodBridge</h3><p>I used min-cost max-flow to allocate as many meals as possible, then minimize travel. In the sample, a pantry has room for 15 more meals but can’t accept the five remaining meals because they need refrigeration.</p><a href="https://github.com/chandannarayanappa/foodbridge">Source on GitHub</a><a href="examples/foodbridge.html">View FoodBridge example →</a></article>
+        <article><p class="topic">Web accessibility · CI</p><h3>AccessCheck</h3><p>This offline scanner parses HTML without running it. In the sample, it flags five potential errors and one item for human review. Teams can use the exit code to fail a CI check on errors.</p><a href="https://github.com/chandannarayanappa/accesscheck">Source on GitHub</a><a href="examples/accesscheck.html">View AccessCheck example →</a></article>
+      </div>
+      <div class="more">
         <article><p class="topic">Disaster preparedness</p><h3>ReliefMesh</h3><p>Reconcile inventory with reported needs and surface shortfalls by site and supply.</p><a href="https://github.com/chandannarayanappa/reliefmesh">Source on GitHub</a><a href="examples/reliefmesh.html">View ReliefMesh example →</a></article>
         <article><p class="topic">Civic transparency</p><h3>CivicLens</h3><p>Compare planned and actual spending in a public budget, category by category.</p><a href="https://github.com/chandannarayanappa/civiclens">Source on GitHub</a><a href="examples/civiclens.html">View CivicLens example →</a></article>
         <article><p class="topic">Climate planning</p><h3>CarbonWise</h3><p>Compare two activity scenarios using operator-supplied greenhouse gas factors.</p><a href="https://github.com/chandannarayanappa/carbonwise">Source on GitHub</a><a href="examples/carbonwise.html">View CarbonWise example →</a></article>
         <article><p class="topic">Education access</p><h3>LearnEqual</h3><p>Filter resources by language, format, offline availability, and available time.</p><a href="https://github.com/chandannarayanappa/learnequal">Source on GitHub</a><a href="examples/learnequal.html">View LearnEqual example →</a></article>
       </div>
-    </section>
-    <section id="experience" aria-labelledby="experience-title">
-      <div class="section-head"><h2 id="experience-title">Engineering experience</h2></div>
-      <div class="experience"><h3>Service modernization</h3><p>Coordinated an application server migration from WebLogic to Tomcat, including messaging, connection pooling, and a phased production cutover.</p><h3>Event-driven data synchronization</h3><p>Designed a PostgreSQL schema and implemented queue-based synchronization between legacy and modern services to support phased traffic migration.</p><h3>Education</h3><p>MS in Computer Science, University of Utah. Teaching assistant for senior capstone and foundations of data analysis.</p></div>
     </section>
   </main>
   <footer class="wrap bar"><span>Chandan Narayanappa</span><a href="https://github.com/chandannarayanappa">GitHub ↗</a></footer>

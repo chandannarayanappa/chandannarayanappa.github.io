@@ -1,0 +1,6 @@
+id,suggestion,reason,score_gap
+T-102,review,limited vocabulary coverage,0.4104
+T-104,review,weak match,0.0447
+T-105,review,missing or oversized text,
+T-101,payments,supported,0.6801
+T-103,storage,supported,0.6336
