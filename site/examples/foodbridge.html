@@ -3,7 +3,7 @@
 <title>FoodBridge example · Chandan Narayanappa</title><link rel="stylesheet" href="../style.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'"></head>
 <body><main class="wrap report"><a href="../#projects">← All projects</a><h1>FoodBridge</h1><p>Allocate surplus food against recipient capacity, time windows and cold-chain constraints.</p>
-<h2>Synthetic example result</h2><pre>{
+<p class="topic">Synthetic example</p><h2>Pickup deadlines</h2><div class="review" tabindex="0" role="region" aria-label="Pickup deadlines"><table><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Meals</th><th scope="col">Earliest departure</th><th scope="col">Latest departure</th><th scope="col">Slack (min)</th></tr></thead><tbody><tr><td>Market A</td><td>Community Kitchen</td><td>75</td><td>70</td><td>160</td><td>90</td></tr><tr><td>Bakery B</td><td>Neighborhood Pantry</td><td>45</td><td>45</td><td>232</td><td>187</td></tr></tbody></table></div><p>All times are minutes from the same origin. The latest departure respects recipient closing and the expiry buffer. Legs are independent. Confirm availability, handling requirements and vehicle schedules before arranging a pickup.</p><a href="https://github.com/chandannarayanappa/foodbridge">Run with your own data ↗</a><h2>Synthetic example result</h2><pre>{
   &quot;allocated_meals&quot;: 120,
   &quot;unallocated_meals&quot;: 5,
   &quot;meal_travel_minutes&quot;: 2310,

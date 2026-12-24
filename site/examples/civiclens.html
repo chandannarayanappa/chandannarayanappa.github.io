@@ -3,7 +3,7 @@
 <title>CivicLens example · Chandan Narayanappa</title><link rel="stylesheet" href="../style.css">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'"></head>
 <body><main class="wrap report"><a href="../#projects">← All projects</a><h1>CivicLens</h1><p>Reconcile proposed and actual spending by public budget category.</p>
-<h2>Synthetic example result</h2><pre>[
+<p class="topic">Synthetic example</p><h2>Budget exceptions</h2><div class="review" tabindex="0" role="region" aria-label="Budget exceptions"><table><thead><tr><th scope="col">Category</th><th scope="col">Review</th><th scope="col">Variance cents</th><th scope="col">Variance %</th></tr></thead><tbody><tr><td>Street maintenance</td><td>Over plan</td><td>60000</td><td>9.23</td></tr><tr><td>Library programs</td><td>Under plan</td><td>-6000</td><td>-5.0</td></tr></tbody></table></div><p>Set min_variance_cents at the top level to filter small differences. The default is one cent. Categories are combined before applying the inclusive threshold. A blank percentage means the planned amount was zero.</p><a href="https://github.com/chandannarayanappa/civiclens">Run with your own data ↗</a><h2>Synthetic example result</h2><pre>[
   {
     &quot;Category&quot;: &quot;Library programs&quot;,
     &quot;Planned cents&quot;: 120000,

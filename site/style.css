@@ -60,3 +60,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px soli
 .grid + .section-head{margin-top:3rem}
 summary{cursor:pointer;color:var(--green);font-weight:650}
 article details{margin-top:1rem}
+
+.review{overflow-x:auto;border:1px solid var(--line);border-radius:.5rem;background:white}
+.review table{width:100%;border-collapse:collapse;text-align:left}
+.review th,.review td{padding:.8rem;border-bottom:1px solid var(--line)}
+.review th{background:#103d34;color:white}
+.review:focus-visible{outline:3px solid #9c4b00}
+.report h2{margin-top:1.2em;font-size:clamp(1.55rem,4vw,2.4rem)}
