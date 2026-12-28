@@ -10,6 +10,8 @@ PROJECTS = {"foodbridge", "accesscheck", "reliefmesh", "civiclens", "carbonwise"
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
+        self.allowed = {"farmers/index.html": ("farm.js", "resources.js"),
+                        "index.html": ("model.js", "demos.js")}.get(path.relative_to(SITE).as_posix(), ())
         self.ids = []
         self.links = []
         self.headings = 0
@@ -23,7 +25,11 @@ class Page(HTMLParser):
             self.links.append(attrs["href"])
         if tag == "h1":
             self.headings += 1
-        if tag in {"script", "form", "iframe"}:
+        if tag == "img":
+            self.links.append(attrs["src"])
+        if tag == "script" and attrs.get("src") in self.allowed:
+            self.links.append(attrs["src"])
+        elif tag in {"script", "form", "iframe"}:
             raise ValueError(f"Unexpected dynamic element {tag}")
 
 
@@ -50,3 +56,16 @@ class SiteTest(unittest.TestCase):
                     self.assertTrue(target.is_file(), link)
                     if url.fragment:
                         self.assertIn(url.fragment, Page(target).ids)
+
+
+class FarmerToolsTest(unittest.TestCase):
+    def test_directory_matches_browser(self):
+        source = (SITE.parent / "projects/raita/resources.json").read_text()
+        self.assertEqual((SITE / "farmers/resources.js").read_text(), "const resources = " + source)
+
+    def test_page_uses_only_local_scripts(self):
+        html = (SITE / "farmers/index.html").read_text()
+        self.assertIn("script-src 'self'", html)
+        self.assertEqual(html.count("<script"), 2)
+        self.assertIn('src="farm.js"', html)
+        self.assertIn('src="resources.js"', html)

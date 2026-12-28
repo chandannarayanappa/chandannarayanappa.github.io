@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ರೈತ ಮಿತ್ರ | Karnataka farmer tools</title>
+<link rel="stylesheet" href="farm.css">
+<script src="resources.js" defer></script>
+<script src="farm.js" defer></script>
+</head>
+<body>
+<aside id="fallback" class="wrap">
+<h2>ರೈತ ಮಿತ್ರ · Farmer tools</h2>
+<p>ಈ ಪೂರ್ವವೀಕ್ಷಣೆಯಲ್ಲಿ ಬಟನ್‌ಗಳು ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ. ದಯವಿಟ್ಟು ಈ ಪುಟವನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.</p>
+<p>This preview cannot run the calculator. Open this page in a browser with JavaScript enabled to use both tools.</p>
+<h3>ಕೈಗೆ ಸಿಗುವ ಮೊತ್ತ · Sale proceeds</h3>
+<p>ತೂಕ (ಕೆಜಿ) × ಕೆಜಿ ದರ − ಸಾಗಣೆ − ಇತರ ವೆಚ್ಚ</p>
+<p>Weight in kg × price per kg − transport − other costs. Divide a quintal price by 100 first.</p>
+<p>ಉದಾಹರಣೆ · Example<br>A &nbsp; 500 × ₹24 − ₹500 = ₹11,500<br>B &nbsp; 500 × ₹26 − ₹1,750 = ₹11,250</p>
+<p><a href="https://www.remsl.in/wordpress/reports/">ಮಾರುಕಟ್ಟೆ ದರ · Market reports</a></p>
+<p><a href="https://mausam.imd.gov.in/responsive/agromet_adv_ser_district_current_lo.php">ಹವಾಮಾನ · District weather</a></p>
+<p>ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್ · Kisan Call Centre<br>1800 180 1551</p>
+</aside>
+<header hidden><div class="wrap">
+<nav><a href="../" data-en="← Portfolio">← ಪರಿಚಯ</a><button id="language" lang="en">English</button></nav>
+<h1 data-en="Karnataka farmer tools">ರೈತ ಮಿತ್ರ</h1>
+<p data-en="Compare two offers or find a local farming resource.">ಎರಡು ದರಗಳನ್ನು ಹೋಲಿಸಿ ಅಥವಾ ಕೃಷಿ ಮಾಹಿತಿ ಪಡೆಯಿರಿ.</p>
+</div></header>
+<main class="wrap" hidden>
+<nav class="tabs"><a href="#sante" data-en="01   Compare offers">01   ದರ ಹೋಲಿಕೆ</a><a href="#raita" data-en="02   Ask a question">02   ಪ್ರಶ್ನೆ ಕೇಳಿ</a></nav>
+
+<section id="sante">
+<p class="tag">01 / SANTE</p>
+<h2 data-en="How much will I take home?">ಕೈಗೆ ಎಷ್ಟು ಹಣ ಸಿಗುತ್ತದೆ?</h2>
+<p data-en="Use two same-day offers for the same crop and grade. Enter the total cost for each trip.">ಒಂದೇ ದಿನದ, ಒಂದೇ ಗುಣಮಟ್ಟದ ಬೆಳೆಗೆ ಸಿಕ್ಕ ಎರಡು ದರಗಳನ್ನು ನಮೂದಿಸಿ. ಪ್ರತಿ ಪ್ರಯಾಣದ ಒಟ್ಟು ವೆಚ್ಚವನ್ನು ಬಳಸಿ.</p>
+<div class="pair">
+<label><span data-en="Quantity (kg)">ತೂಕ (ಕೆಜಿ)</span><input id="kg" type="number" inputmode="decimal" min="0.01" step="0.01" max="1000000"></label>
+<label><span data-en="Price unit">ದರದ ಘಟಕ</span><select id="unit"><option value="100" data-en="₹ per quintal (100 kg)">₹ ಪ್ರತಿ ಕ್ವಿಂಟಲ್ (100 ಕೆಜಿ)</option><option value="1" data-en="₹ per kg">₹ ಪ್ರತಿ ಕೆಜಿ</option></select></label>
+</div>
+<div class="pair" id="buyers"></div>
+<div class="actions"><button id="example" data-en="Try a sample">ಉದಾಹರಣೆ ನೋಡಿ</button><button id="reset" data-en="Clear">ಅಳಿಸಿ</button></div>
+<div id="result" tabindex="-1" role="status"></div>
+<p class="fine" data-en="Estimated sale proceeds after entered costs. Excludes cultivation costs. Confirm quantity, charges and payment with each buyer.">ನಮೂದಿಸಿದ ವೆಚ್ಚಗಳನ್ನು ಕಳೆದ ನಂತರದ ಅಂದಾಜು ಮೊತ್ತ. ಬೆಳೆ ಉತ್ಪಾದನಾ ವೆಚ್ಚ ಸೇರಿಲ್ಲ. ತೂಕ, ಶುಲ್ಕ ಮತ್ತು ಪಾವತಿಯನ್ನು ಖರೀದಿದಾರರೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</p>
+</section>
+<section id="raita">
+<p class="tag">02 / RAITA</p>
+<h2 data-en="Where can I get help?">ಮಾಹಿತಿ ಎಲ್ಲಿ ಸಿಗುತ್ತದೆ?</h2>
+<label for="question" data-en="Ask in Kannada or English, or choose a topic below.">ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಪ್ರಶ್ನೆ ಕೇಳಿ ಅಥವಾ ವಿಷಯ ಆರಿಸಿ.</label>
+<input id="question" type="text" maxlength="300" autocomplete="off" placeholder="ಉದಾ. ನಾಳೆ ಮಳೆ ಬರಬಹುದೇ?">
+<div class="actions"><button id="ask" data-en="Find resources">ಮಾಹಿತಿ ಹುಡುಕಿ</button></div>
+<div class="actions"><button data-topic="market" data-en="Market prices">ಮಾರುಕಟ್ಟೆ ದರ</button><button data-topic="weather" data-en="Weather">ಹವಾಮಾನ</button><button data-topic="expert" data-en="Crop help">ಬೆಳೆ ಸಲಹೆ</button></div>
+<div id="cards" tabindex="-1" role="status"></div>
+<p class="fine" data-en="Questions stay on this device. Links open external sites. This guide gives no live prices, forecasts or diagnoses.">ಪ್ರಶ್ನೆಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ. ಕೊಂಡಿಗಳು ಹೊರಗಿನ ಜಾಲತಾಣಗಳಿಗೆ ಹೋಗುತ್ತವೆ. ಇಲ್ಲಿ ನೇರ ದರ, ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ ಅಥವಾ ರೋಗನಿರ್ಣಯ ನೀಡುವುದಿಲ್ಲ.</p>
+</section>
+<footer>Chandan Narayanappa · ಕರ್ನಾಟಕ</footer>
+</main></body></html>

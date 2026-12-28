@@ -1,0 +1,34 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json
+with sync_playwright() as pw:
+ b=pw.chromium.launch()
+ t=b.new_page()
+ errors=[]
+ t.on("pageerror",lambda exc:errors.append(str(exc)))
+ t.on("console",lambda m:errors.append(m.text) if m.type=="error" else None)
+ t.set_default_timeout(2000)
+ for width in (1440,390,320,768,820,1024):
+  t.set_viewport_size(dict(width=width,height=880))
+  t.emulate_media(reduced_motion="reduce")
+  t.goto(Path('site/index.html').resolve().as_uri())
+  assert t.evaluate('document.documentElement.scrollWidth')<=width
+  t.click('a.primary')
+  for i in range(4):t.click('#step')
+  assert 'duplicate' in t.inner_text('#story')
+  t.click('#back')
+  assert t.inner_text('#count')=='3 / 4'
+  t.click('#step');t.click('#step')
+  assert t.is_disabled('#back')
+  for i in range(3): t.locator('.chips button').nth(i).click()
+  assert t.inner_text('#team').lower()=='human review'
+  t.fill('#question','card charged twice')
+  assert t.inner_text('#team').lower()=='payments'
+  t.click('summary')
+  with t.expect_download() as d:t.click('.cv')
+  assert d.value.suggested_filename.endswith('.pdf')
+  print('Pass',width)
+ cases=json.load(open('checks/tickets.json'))
+ assert not (t.evaluate('cases=>cases.filter(([q,team])=>predict(q).team!==team)',cases))
+ assert not errors, errors
+ b.close()

@@ -1,0 +1,28 @@
+name: Karnataka farmer tools
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: javac Sante.java SanteTest.java && java SanteTest
+        working-directory: projects/sante
+      - run: python -m pip install -r requirements.txt && python -m unittest -v
+        working-directory: projects/raita
+      - run: node --check site/farmers/farm.js
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python projects/raita/browser_checks.py
+          python checks/portfolio.py

@@ -1,0 +1,88 @@
+[
+  [
+    "ಕೋಲಾರದಲ್ಲಿ ಟೊಮೇಟೊ ಬೆಲೆ ಎಷ್ಟು?",
+    [
+      "market"
+    ]
+  ],
+  [
+    "ನಾಳೆ ಮಳೆ ಬರಬಹುದೇ?",
+    [
+      "weather"
+    ]
+  ],
+  [
+    "ಭತ್ತದ ಎಲೆ ಹಳದಿಯಾಗಿದೆ",
+    [
+      "expert"
+    ]
+  ],
+  [
+    "ಮಳೆ ಮತ್ತು ದರ",
+    [
+      "market",
+      "weather"
+    ]
+  ],
+  [
+    "ರಾಗಿ ಮಾರುಕಟ್ಟೆ",
+    [
+      "market"
+    ]
+  ],
+  [
+    "coffee pest problem",
+    [
+      "expert"
+    ]
+  ],
+  [
+    "male barutta",
+    [
+      "weather"
+    ]
+  ],
+  [
+    "tomato mandi rate",
+    [
+      "market"
+    ]
+  ],
+  [
+    "district weather forecast",
+    [
+      "weather"
+    ]
+  ],
+  [
+    "ಹಲೋ",
+    []
+  ],
+  [
+    "tractor repair",
+    []
+  ],
+  [
+    "crop disease after rain",
+    [
+      "weather",
+      "expert"
+    ]
+  ],
+  [
+    "train schedule",
+    []
+  ],
+  [
+    "today tomato price",
+    [
+      "market"
+    ]
+  ],
+  [
+    "weather in Hassan",
+    [
+      "weather"
+    ]
+  ]
+]

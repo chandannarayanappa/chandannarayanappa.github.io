@@ -1,80 +1,97 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Chandan Narayanappa’s engineering portfolio. Distributed systems, migrations, and open-source civic tools.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Chandan Narayanappa · Engineering</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chandan Narayanappa, Seattle software engineer working on distributed systems and applied AI. Try an inventory replication demo and a local ticket classifier.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Chandan Narayanappa — Distributed systems &amp; applied AI</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="demos.js"></script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap bar">
-    <a class="wordmark" href="./" aria-label="Chandan Narayanappa home">CN<span>.</span></a>
-    <nav aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="https://github.com/chandannarayanappa">GitHub ↗</a></nav>
-  </header>
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="intro">
-      <div>
-        <p class="eyebrow">Software engineer · Seattle, WA</p>
-        <h1 id="intro">Chandan<br>Narayanappa</h1>
-        <p class="lede">I build distributed systems in Java on AWS. At Credit Acceptance, I help move lending applications to new infrastructure while dealers keep working.</p>
-        <a class="action" href="#projects">Explore projects ↓</a>
-      </div>
-      <aside aria-label="Deployment time comparison">
-        <p class="topic">Deployment time</p>
-        <strong>90+ → 35 <small>min</small></strong>
-        <div class="chart" aria-hidden="true"><i></i><i></i></div>
-        <p>Two applications moved from WebLogic to Tomcat with zero downtime.</p>
-        <a href="#experience">How we made the switch ↓</a>
-      </aside>
-    </section>
-    <section id="experience" aria-labelledby="experience-title">
-      <div class="section-head"><h2 id="experience-title">Engineering experience</h2></div>
-      <div class="work">
-        <div><h3>Credit Acceptance</h3><p>Software Development Engineer II<br>2025 – present</p></div>
-        <div>
-          <h3>Moving two applications off WebLogic</h3>
-          <p>I coordinated the rollout across roughly ten teams. We moved messaging to ActiveMQ, replaced server-managed connection pools and tested the new Tomcat deployments in stages. The cutover took place without interrupting service.</p>
-          <h3>Keeping rollback safe</h3>
-          <p>During a phased migration, either system could receive an update. I built two-way synchronization using Amazon SQS and PostgreSQL. When we moved traffic back, the old service could reuse existing credit reports. Idempotent consumers kept retried messages from creating duplicate records.</p>
-        </div>
-      </div>
-      <div class="work">
-        <h3>Earlier work &amp; education</h3>
-        <p>I worked on search and grocery services at Walmart and diagnostic reporting at Philips. At the University of Utah, I earned an MS in Computer Science and was a teaching assistant for senior capstone and data analysis.</p>
-      </div>
-    </section>
-    <section id="projects" aria-labelledby="project-title">
-      <div class="section-head"><h2 id="project-title">Backend projects</h2><p>Local experiments · Synthetic data</p></div>
-      <div class="grid">
-        <article><p class="topic">Distributed systems · SQLite</p><h3>Relay</h3>
-          <p>Compare a store stock export with an online catalog before selling more than you have.</p>
-          <p>What happens when a replica saves a write but its reply never arrives? I built a transactional outbox and a versioned inventory replica, then dropped the first acknowledgement.</p>
-          <details><summary>Follow the retry</summary><p>Three updates set stock to 8, 11 and 14 units. The first response disappeared. When the worker retried that update, the replica recognized the event ID and kept 14 units. A version check also protects against late events it has never seen.</p></details>
-          <a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/relay">Run Relay with sample data →</a>
-        </article>
-        <article><p class="topic">Machine learning · scikit-learn</p><h3>Triage</h3>
-          <p>Turn a CSV export into a queue that puts ambiguous tickets first. An analyst approves every assignment.</p>
-          <p>I trained an incident classifier that shows similar tickets and defers uncertain cases. A desk order taught me how easily a single word can send a ticket to payments.</p>
-          <details><summary>See the evaluation</summary><p>On 12 fresh synthetic cases, the model recommended a team for eight and got six right. It deferred four. Payroll password resets and incidents spanning multiple teams still need human judgment.</p></details>
-          <a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/triage">Run Triage with sample data →</a>
-        </article>
-      </div>
-      <div class="section-head"><h2>Open-source projects</h2><p>Python tools · Synthetic examples</p></div>
-      <div class="grid">
-        <article><p class="topic">Food recovery · Optimization</p><h3>FoodBridge</h3><p>See which pickups must leave first and how much delay each route can absorb.</p><a href="https://github.com/chandannarayanappa/foodbridge">Source on GitHub</a><a href="examples/foodbridge.html">View FoodBridge example →</a></article>
-        <article><p class="topic">Web accessibility · CI</p><h3>AccessCheck</h3><p>Group recurring accessibility findings across a folder of HTML pages and locate the first occurrence of each issue.</p><a href="https://github.com/chandannarayanappa/accesscheck">Source on GitHub</a><a href="examples/accesscheck.html">View AccessCheck example →</a></article>
-      </div>
-      <div class="more">
-        <article><p class="topic">Disaster preparedness</p><h3>ReliefMesh</h3><p>Match shortages to surplus at other sites and see which quantities still need an outside source.</p><a href="https://github.com/chandannarayanappa/reliefmesh">Source on GitHub</a><a href="examples/reliefmesh.html">View ReliefMesh example →</a></article>
-        <article><p class="topic">Civic transparency</p><h3>CivicLens</h3><p>Rank spending differences by impact and flag spending in categories with no approved budget.</p><a href="https://github.com/chandannarayanappa/civiclens">Source on GitHub</a><a href="examples/civiclens.html">View CivicLens example →</a></article>
-        <article><p class="topic">Climate planning</p><h3>CarbonWise</h3><p>Check whether a proposed change reaches a reduction goal and see how much more needs to change.</p><a href="https://github.com/chandannarayanappa/carbonwise">Source on GitHub</a><a href="examples/carbonwise.html">View CarbonWise example →</a></article>
-        <article><p class="topic">Education access</p><h3>LearnEqual</h3><p>Build a lesson from resources that fit a single time budget, language, format and connectivity requirement.</p><a href="https://github.com/chandannarayanappa/learnequal">Source on GitHub</a><a href="examples/learnequal.html">View LearnEqual example →</a></article>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap bar"><span>Chandan Narayanappa</span><a href="https://github.com/chandannarayanappa">GitHub ↗</a></footer>
-</body>
-</html>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="#top" aria-label="Chandan Narayanappa, back to top"><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="currentColor" d="M16 0 32 8 16 16 0 8ZM0 11 15 19V34L0 26ZM17 19 32 11V26L17 34Z"/></svg>CN</a>
+<nav aria-label="Portfolio"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<a class="outline cv" href="Chandan-Narayanappa.pdf" download>Résumé ↓</a>
+</div></header>
+<main id="main">
+<div class="wrap hero">
+<div>
+<p class="eyebrow"><span class="dot"></span> Software engineer &nbsp; / &nbsp; Seattle, WA</p>
+<h1>Chandan<br>Narayanappa<span>.</span></h1>
+<p class="intro">I build distributed systems and applied AI tools. At Credit Acceptance, I work on the services behind lending decisions and keep them running through migrations.</p>
+<div class="actions"><a class="primary" href="#projects">Explore projects ↓</a><a class="outline" href="https://github.com/chandannarayanappa">GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a><a class="inline" href="https://www.linkedin.com/in/chandannarayanappa/">LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+</div>
+<img class="system" width="600" height="468" src="system.svg" alt="Isometric illustration of an API, service, message queue and data store">
+</div>
+<div class="wrap impact">
+<div><strong>0 <small>downtime</small></strong><span>Two applications moved to Tomcat</span></div>
+<div><strong>182</strong><span>WebLogic processors retired</span></div>
+<div><strong>5+ <small>years</small></strong><span>Fintech, e-commerce and healthcare</span></div>
+</div>
+<section class="wrap" id="projects">
+<p class="eyebrow">01 / Selected work</p>
+<h2>Engineering demos<span>.</span></h2>
+<div class="labs">
+<article class="lab">
+<div class="labhead"><p class="eyebrow">Distributed systems</p><h3>Relay</h3>
+<p>What happens if an inventory update succeeds but the reply gets lost? Follow three writes and a retry between two services.</p></div>
+<div class="panel" id="flow">
+<div class="row small"><span>Delivery trace</span><span id="count">0 / 4</span></div>
+<div class="diagram">
+<div>Source<b id="source">—</b></div><i></i><div>Worker<b id="bus">Ready</b></div><i></i><div>Replica<b id="replica">—</b></div></div>
+<div class="marks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<p id="story" aria-live="polite">Follow the retry in the sample inventory service.</p>
+<div class="actions"><button id="back" disabled>Back</button><button id="step">Send update</button></div>
+</div>
+<div class="row end"><span>Python · SQLite · HTTP</span><a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/relay">Source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+</article>
+<article class="lab">
+<div class="labhead"><p class="eyebrow">Applied machine learning</p><h3>Triage</h3>
+<p>Try a support ticket. A small classifier suggests a team or asks for human review. Your text stays in the browser.</p></div>
+<div class="panel light">
+<label class="small" for="question">Ticket description</label>
+<input id="question" value="Card charged twice" maxlength="300" autocomplete="off">
+<div class="chips"><button data-ticket="Card charged twice">Payment</button><button data-ticket="Database disk full">Storage</button><button data-ticket="Order a new desk">Off topic</button></div>
+<div aria-live="polite"><strong id="team">Local model</strong><p id="reason"></p><p id="evidence"></p></div>
+</div>
+<div class="row end"><span>Python · scikit-learn · TF-IDF</span><a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/triage">Source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+</article>
+</div>
+<p class="note">Both demos use synthetic data. Relay replays a tested failure scenario. Triage runs the trained model locally. In a 12-ticket challenge, it suggested eight routes, six correct, and deferred four.</p>
+<noscript>Enable JavaScript to try the demos. The source links and example reports work without it.</noscript>
+<article class="farm"><div><p class="eyebrow">Karnataka, India &nbsp; / &nbsp; ಕನ್ನಡ + English</p><h3>Raita Mitra</h3>
+<p>Which buyer leaves a farmer with more after transport? Sante compares two offers. Raita helps farmers find local market reports, district weather bulletins and Kannada support.</p>
+<div class="actions"><a class="primary" href="farmers/#sante">Compare offers →</a><a href="farmers/#raita">Ask a question →</a></div>
+<details><summary>How the two tools work</summary><p>The public calculator uses manually entered quotes. The companion Java coordinator checks multiple local buyer services in parallel and excludes stale quotes. The browser guide matches phrases locally using the same approach as the Python LangGraph workflow.</p>
+<a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/sante">Java source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a> &nbsp; <a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/raita">LangGraph source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></details></div>
+<div class="field"><span lang="kn">ರೈತ ಮಿತ್ರ</span><img src="farmers/fields.svg" width="440" height="160" alt=""></div></article>
+</section>
+<section class="wrap" id="experience">
+<p class="eyebrow">02 / Experience</p>
+<h2>Production work<span>.</span></h2>
+<article class="job"><div><span class="small">2025 – present</span><h3>Credit Acceptance</h3><p>Software Development Engineer II</p></div><div><p>I coordinated the move from WebLogic to Tomcat across roughly ten teams. We replaced messaging and connection pools in stages, then switched over two applications with zero downtime.</p><p>I built two-way synchronization between legacy services and PostgreSQL. When traffic moved back, the old service could reuse existing credit reports. Idempotent consumers protected against duplicate writes.</p><p>I built a Claude agent that combines deal data with pricing rules to suggest a strategy for each application.</p><strong>Java · AWS · SQS · PostgreSQL</strong></div></article>
+<article class="job"><div><span class="small">2022 – 2023</span><h3>Flipkart (Walmart Group)</h3><p>Software Development Engineer</p></div><div><p>I worked on search ranking, filtering and sorting, and built a shopping service that let customers assemble grocery orders from a list.</p><p>I also built a feedback platform that processed more than 500,000 events a day, giving product teams a way to identify recurring issues.</p><strong>Spring Boot · Hibernate · Event processing</strong></div></article>
+<article class="job"><div><span class="small">2020 – 2022</span><h3>Philips</h3><p>Software Engineer</p></div><div><p>I developed diagnostic reporting infrastructure in C++ and built a service that tailored application settings to regional requirements.</p><p>As an intern, I built a utility to update DICOM codes so older data could move between systems more easily.</p><strong>C++ · DICOM · Healthcare systems</strong></div></article>
+<article class="job"><div><span class="small">2023 – 2024</span><h3>University of Utah</h3><p>MS in Computer Science</p></div><div><p>I studied distributed systems, operating systems and algorithms, and worked as a teaching assistant for senior capstone and data analysis courses.</p><strong>Salt Lake City, Utah</strong></div></article>
+
+</section>
+<section class="wrap" id="tools"><p class="eyebrow">03 / Open source</p><h2>Tools for communities<span>.</span></h2>
+<p class="note">Each example opens a worked report with synthetic inputs.</p>
+<div class="tools">
+<article><p class="topic">Food recovery · Optimization</p><h3>FoodBridge</h3><p>See which pickups must leave first and how much delay each route can absorb.</p><a href="https://github.com/chandannarayanappa/foodbridge">Source on GitHub</a><a href="examples/foodbridge.html">View FoodBridge example →</a></article>
+<article><p class="topic">Web accessibility · CI</p><h3>AccessCheck</h3><p>Group recurring accessibility findings across a folder of HTML pages and locate the first occurrence of each issue.</p><a href="https://github.com/chandannarayanappa/accesscheck">Source on GitHub</a><a href="examples/accesscheck.html">View AccessCheck example →</a></article>
+<article><p class="topic">Disaster preparedness</p><h3>ReliefMesh</h3><p>Match shortages to surplus at other sites and see which quantities still need an outside source.</p><a href="https://github.com/chandannarayanappa/reliefmesh">Source on GitHub</a><a href="examples/reliefmesh.html">View ReliefMesh example →</a></article>
+<article><p class="topic">Civic transparency</p><h3>CivicLens</h3><p>Rank spending differences by impact and flag spending in categories with no approved budget.</p><a href="https://github.com/chandannarayanappa/civiclens">Source on GitHub</a><a href="examples/civiclens.html">View CivicLens example →</a></article>
+<article><p class="topic">Climate planning</p><h3>CarbonWise</h3><p>Check whether a proposed change reaches a reduction goal and see how much more needs to change.</p><a href="https://github.com/chandannarayanappa/carbonwise">Source on GitHub</a><a href="examples/carbonwise.html">View CarbonWise example →</a></article>
+<article><p class="topic">Education access</p><h3>LearnEqual</h3><p>Build a lesson from resources that fit a single time budget, language, format and connectivity requirement.</p><a href="https://github.com/chandannarayanappa/learnequal">Source on GitHub</a><a href="examples/learnequal.html">View LearnEqual example →</a></article>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap"><p class="eyebrow">04 / Contact</p><h2>Let’s talk systems<span>.</span></h2>
+<p>I’m based in Seattle and interested in backend infrastructure, reliability and applied AI.</p>
+<div class="actions"><a class="primary" href="https://www.linkedin.com/in/chandannarayanappa/">Connect on LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a><a href="Chandan-Narayanappa.pdf" download>Download résumé ↓</a><a href="https://github.com/chandannarayanappa">GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+<div class="row foot"><span>Chandan Narayanappa</span><a href="#top">Back to top ↑</a></div></div></footer>
+</body></html>
