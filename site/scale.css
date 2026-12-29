@@ -51,3 +51,13 @@ html.enlarged body{overflow-wrap:anywhere}
 }
 @media(max-width:300px){.sizebar span{display:none}}
 @media print{.sizebar{display:none}}
+.profile .sizebar{background:#e8edfb;color:#263755;border-color:#d4dced}
+.profile .sizebar button,.profile .sizebar button:nth-of-type(2){color:#163c9a}
+.profile .sizebar button:enabled:hover{background:#d5dffc}
+.profile .sizebar>div:before{content:'CHANDAN NARAYANAPPA';font:600 11px var(--mono);letter-spacing:.11em;margin-right:auto}
+@media(max-width:620px){.profile .sizebar>div:before{display:none}}
+.enlarged .profile .night .hero,.enlarged .profile .timeline{grid-template-columns:minmax(0,1fr);gap:28px}
+.enlarged .profile .night .hero h1{font-size:min(6rem,13vw)}
+.enlarged .profile .jump{position:static}
+.enlarged .profile .sim .row span{font-size:.75rem}
+.enlarged .profile .sim .switches button{font-size:.83rem}

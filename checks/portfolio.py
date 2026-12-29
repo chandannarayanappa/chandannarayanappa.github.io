@@ -24,8 +24,25 @@ with sync_playwright() as pw:
   t.click('#pricing a')
   t.click('a[data-i="2"]')
   assert t.is_visible('#step2') and not t.is_visible('#step0')
+  t.select_option('#permitted', 'A')
+  assert t.inner_text('#verdict').startswith('Blocked')
+  t.select_option('#proposed', 'A')
+  assert t.inner_text('#verdict').startswith('Allowed')
+  t.select_option('#permitted', '')
+  t.select_option('#proposed', '')
+  assert 'Correct deferral' in t.inner_text('#verdict')
   t.click('a.next')
   t.wait_for_url('**/index.html#pricing')
+  t.click('a[href="work/triage.html#evaluation"]')
+  assert '6 of 8' in t.inner_text('#finding')
+  t.select_option('#gap', '0.5')
+  assert '6 of 7' in t.inner_text('#finding')
+  t.click('#evaluation summary')
+  assert t.locator('#predictions li').count() == 12
+  t.select_option('#corpus', 'eval')
+  assert t.locator('#predictions li').count() == 24
+  assert t.evaluate('document.documentElement.scrollWidth')<=width
+  t.click('a.next')
   t.click('a[href="projects.html"]')
   t.wait_for_url('**/projects.html')
   assert t.evaluate('document.documentElement.scrollWidth')<=width

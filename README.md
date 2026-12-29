@@ -1,6 +1,16 @@
-# Engineering portfolio
+# Chandan Narayanappa
 
-[Portfolio and interactive demos](https://chandannarayanappa.github.io/) · [Public résumé](site/Chandan-Narayanappa.pdf)
+[Portfolio](https://chandannarayanappa.github.io/) · [Résumé](https://chandannarayanappa.github.io/Chandan-Narayanappa.pdf) · [LinkedIn](https://www.linkedin.com/in/chandannarayanappa/)
+
+I build credit services, event-driven systems and applied AI tools. This repository contains my portfolio and the independent projects behind its interactive examples.
+
+## Engineering decisions
+
+- [How two services reuse a credit report](https://chandannarayanappa.github.io/work/rollback.html) covers ordering, duplicate delivery and reconciliation.
+- [When to defer a ticket](https://chandannarayanappa.github.io/work/triage.html#evaluation) lets you change a classifier threshold and inspect every prediction on two synthetic test sets.
+- [Which pricing decisions belong in code?](https://chandannarayanappa.github.io/work/pricing.html) includes a fictional rule check that runs in your browser.
+
+The public classifier is an independent experiment. Its results apply to the [synthetic tickets](projects/triage), and the portfolio includes no employer code or customer records.
 
 ## Karnataka farmer tools
 
@@ -33,5 +43,3 @@ Visit http://127.0.0.1:8080.
 In the Pages settings for this repository, select GitHub Actions as the source.
 Push to main or run the Validate and deploy portfolio workflow manually.
 The workflow validates internal links before publishing the site directory.
-
-

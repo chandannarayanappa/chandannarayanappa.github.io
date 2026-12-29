@@ -14,7 +14,9 @@ class Page(HTMLParser):
         self.allowed = {
             "farmers/index.html": ("farm.js", "resources.js", "../scale.js"),
             "index.html": ("career.js", "scale.js"),
-            "projects.html": ("model.js", "demos.js", "scale.js"),
+            "projects.html": ("model.js", "predict.js", "demos.js", "scale.js"),
+            "work/pricing.html": ("../scale.js", "../walk.js", "../rule.js"),
+            "work/triage.html": ("../scale.js", "../walk.js", "../model.js", "../predict.js", "../evaluation.js"),
         }.get(rel.as_posix(), ("../walk.js", "../scale.js") if rel.parent == Path("work") else ("../scale.js",))
         self.ids = []
         self.links = []
@@ -41,6 +43,14 @@ class SiteTest(unittest.TestCase):
     def test_all_project_examples_listed(self):
         page = Page(SITE / "projects.html")
         self.assertEqual({Path(link).stem for link in page.links if link.startswith("examples/")}, PROJECTS)
+
+    def test_evaluation_uses_project_fixtures(self):
+        import json
+        script = (SITE / "evaluation.js").read_text()
+        fixtures, _ = json.JSONDecoder().raw_decode(script.split("const cases=", 1)[1])
+        for key in ("eval", "challenge"):
+            data = (SITE.parent / "projects/triage" / (key + ".tsv")).read_text()
+            self.assertEqual(fixtures[key], [row.split("\t") for row in data.splitlines()])
 
     def test_engineering_stories(self):
         page = Page(SITE / "index.html")

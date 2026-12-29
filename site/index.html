@@ -12,65 +12,92 @@
 <link rel="stylesheet" href="scale.css">
 <script src="scale.js" defer></script>
 </head>
-<body id="top">
+<body id="top" class="profile">
 <a class="skip" href="#main">Skip to content</a>
 <div class="night"><header><div class="wrap bar">
 <a class="logo" href="#top" aria-label="Chandan Narayanappa home"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a>
-<nav aria-label="Portfolio"><a href="#experience">Experience</a><a href="#ai">Applied AI</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Portfolio"><a href="#experience">Experience</a><a href="#systems">Systems</a><a href="#ai">Applied AI</a><a href="#contact">Contact</a></nav>
 <a class="outline cv" href="Chandan-Narayanappa.pdf" download>Résumé ↓</a></div></header>
 <div id="main">
 <div class="wrap hero"><div>
 <p class="eyebrow"><span class="dot"></span> Software Engineer II &nbsp; / &nbsp; Seattle, WA</p>
 <h1>Chandan<br>Narayanappa<span>.</span></h1>
-<p class="specialty">Distributed Systems <span>+</span> Applied AI</p>
-<p class="intro">I build systems that help lenders evaluate credit and AI tools that recommend pricing strategies and investigate support tickets. At Flipkart, I built a feedback platform that processed over 500,000 events a day.</p>
-<div class="actions"><a class="primary" href="#experience">View experience ↓</a><a class="inline" href="https://www.linkedin.com/in/chandannarayanappa/">LinkedIn<svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a><a class="inline" href="https://github.com/chandannarayanappa">GitHub<svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div></div>
+<p class="specialty">Distributed systems <span>&amp;</span> applied AI</p>
+<p class="intro">I design credit services at Credit Acceptance and build AI tools for pricing and support. At Flipkart, I built a platform that processed over half a million customer feedback events a day.</p>
+<div class="actions"><a class="primary" href="#experience">Explore my work ↓</a><a class="inline" href="https://www.linkedin.com/in/chandannarayanappa/">LinkedIn<svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a><a class="inline" href="https://github.com/chandannarayanappa">GitHub<svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div></div>
 <section class="sim" aria-label="Interactive ticket triage example">
-<div class="row"><span class="small">AI ticket triage</span><span class="small">Illustrative example</span></div>
+<div class="row"><span class="small">Ticket triage</span><span class="small">Interactive example</span></div>
 <div class="simbody">
-<svg viewBox="0 0 440 176" aria-hidden="true">
-<defs><pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#467170"/></pattern></defs>
-<rect width="440" height="176" fill="url(#grid)"/>
-<path class="edge source" d="M220 49V96"/>
-<path class="edge result" d="M220 49V65Q220 72 210 72H82Q76 72 76 82V99"/>
-<path class="edge manual" d="M220 49V65Q220 72 230 72H358Q364 72 364 82V99"/>
-<g class="node"><rect x="102" y="5" width="236" height="44" rx="10"/><text x="220" y="32">Ticket · Page stalled</text></g>
-<g class="node evidence"><rect x="5" y="98" width="140" height="69" rx="10"/><text x="75" y="124">Trace</text><text x="75" y="148" id="signal">Local error</text></g>
-<g class="node agent"><rect x="150" y="98" width="140" height="69" rx="10"/><text x="220" y="124">Claude</text><text x="220" y="148" id="suggestion">Our team</text></g>
-<g class="node decision"><rect x="295" y="98" width="140" height="69" rx="10"/><text x="365" y="124">Engineer</text><text x="365" y="148" id="decision">Confirm</text></g>
+<svg viewBox="0 0 460 196" aria-hidden="true">
+<defs>
+<pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#7087c6"/></pattern>
+<linearGradient id="chip" x2="1" y2="1"><stop stop-color="#527bff"/><stop offset="1" stop-color="#223eae"/></linearGradient>
+<linearGradient id="side" x2="0" y2="1"><stop stop-color="#213983"/><stop offset="1" stop-color="#0e215e"/></linearGradient>
+<g id="tile"><path d="M-44 0v11L0 35l44-24V0Z" fill="url(#side)" stroke="#5880dd"/><path d="M-44 0 0-24 44 0 0 24Z" fill="url(#chip)" stroke="#9bb9ff"/></g>
+</defs>
+<rect width="460" height="196" fill="url(#dots)" opacity=".48"/>
+<g stroke="#4664a9" fill="none" stroke-width="1.1">
+<path d="M0 12L106 69M0 34L87 81M0 123L87 76M21 139L103 94M460 16L354 73M460 38L373 85M460 123L373 76M439 139L357 94"/>
+<path d="M122 8l94 51m-55-52 80 44M338 8l-94 51m55-52-80 44M125 144l88-47m122 47-88-47"/>
+</g>
+<path d="M78 83H380" stroke="#3455a0" stroke-width="5"/>
+<path d="M78 83H380" class="edge"/>
+<g transform="translate(73 75)"><use href="#tile"/><use href="#tile" y="-12"/>
+<path d="M-21-13l10 5 8-14 8 18 6-10 10 4" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+<g transform="translate(230 83) scale(1.26)"><use href="#tile"/><use href="#tile" y="-11"/><use href="#tile" y="-22"/><g transform="translate(0 -22) scale(1 .56) rotate(45)" stroke="#fff" stroke-width="2.3" fill="none"><rect width="26" height="26" x="-13" y="-13" rx="5"/><path d="M-6-19v6M6-19v6M-6 13v6M6 13v6M-19 6h6M-19-6h6M13 6h6M13-6h6"/><rect width="9" height="9" x="-4.5" y="-4.5" fill="white"/></g></g>
+<g transform="translate(387 75)"><use href="#tile"/><use href="#tile" y="-12"/><path d="M-14-11l10 6 18-14" stroke="#c0ffb3" stroke-width="4" stroke-linejoin="round" fill="none"/></g>
+<text x="73" y="152">Trace</text><text x="230" y="152">Claude</text><text x="387" y="152">Engineer</text>
+<text class="state" x="73" y="176" id="signal">Local error</text><text class="state" x="230" y="176" id="suggestion">Our team</text><text class="state" x="387" y="176" id="decision">Confirm</text>
 </svg></div>
 <div class="switches" role="group" aria-label="Choose a trace result" hidden>
 <button data-stage="0" aria-pressed="true">Local error</button>
 <button data-stage="1" aria-pressed="false">Timeout</button>
 <button data-stage="2" aria-pressed="false">No trace</button>
 </div>
-<div aria-live="polite"><h3 id="actionTitle">Which team should investigate?</h3>
+<div aria-live="polite"><h3 id="actionTitle">Who owns a stalled page?</h3>
 <p id="explain">A trace points to our service. Claude suggests our team and an engineer confirms ownership.</p></div>
-<div class="row"><a href="work/triage.html">How I built it →</a><button id="advance" hidden>Next example →</button></div>
+<div class="row"><a href="work/triage.html">Read the case study →</a><button id="advance" hidden>Next example →</button></div>
 </section></div></div>
 <div class="wrap impact">
 <a href="work/feedback.html"><strong>500K+ <small>daily</small></strong><span>Feedback events at Flipkart ↗</span></a>
-<a href="#orchestration"><strong>40% <small>faster</small></strong><span>Credit evaluation with AWS Step Functions ↓</span></a>
-<a href="work/commerce.html"><strong>35% <small>higher</small></strong><span>Engagement with shopping search ↗</span></a>
-</div></div></div>
-
+<a href="#orchestration"><strong>40% <small>faster</small></strong><span>Credit evaluation on AWS ↓</span></a>
+<a href="work/migration.html"><strong>~10 <small>teams</small></strong><span>Coordinated for a zero-downtime launch ↗</span></a>
+</div></div>
 <main class="content">
 <section class="wrap career" id="experience">
 <p class="eyebrow">5+ years &nbsp; / &nbsp; Fintech, commerce &amp; healthcare</p>
 <h2>Engineering experience<span>.</span></h2>
-<div class="timeline"><nav class="jump" aria-label="Jump to role">
-<a href="#credit"><small>2025 – Present</small>Credit Acceptance</a>
-<a href="#ai"><small>Credit Acceptance</small>Applied AI</a><a href="#systems"><small>Credit Acceptance</small>Distributed systems</a><a href="#leadership"><small>Credit Acceptance</small>Leadership</a><a href="#intern"><small>2024 · Internship</small>Credit Acceptance</a>
-<a href="#flipkart"><small>2022 – 2023</small>Flipkart</a>
-<a href="#philips"><small>2020 – 2022</small>Philips</a>
+<div class="timeline"><nav class="jump" aria-label="Jump to experience">
+<a href="#credit">Credit Acceptance<small>2025 – present</small></a>
+<a href="#systems">Distributed systems</a>
+<a href="#ai">Applied AI</a>
+<a href="#leadership">Technical leadership</a>
+<a href="#intern">Credit Acceptance<small>Internship · 2024</small></a>
+<a href="#flipkart">Flipkart<small>2022 – 2023</small></a>
+<a href="#philips">Philips<small>2020 – 2022</small></a>
 </nav><div class="positions"><article class="role" id="credit">
 <div class="employer"><p class="small">Jan 2025 – present</p><h3>Credit Acceptance</h3><b>Software Development Engineer II</b><p>Seattle, WA</p><p class="stack">Java · Spring Boot · AWS · Oracle · PostgreSQL · SQS · Python · LangGraph · Claude</p></div>
-<div class="stories"><div id="ai"><p class="eyebrow">Applied AI &nbsp; / &nbsp; Credit Acceptance</p><h3>AI for pricing and support</h3><article class="caseitem" id="pricing"><h4>Recommending a deal strategy</h4><p>I built a service that evaluates deal attributes against pricing rules and a Claude agent that recommends a strategy. Explicit rules let engineers test which options are available independently of the model’s wording.</p><a href="work/pricing.html">Walk through a rule change →</a></article>
-<article class="caseitem" id="triage"><h4>Finding the right team for a support ticket</h4><p>Our team received roughly 80 tickets a week. I built a Python and LangGraph workflow to collect evidence from Dynatrace traces and read-only database queries. Claude suggests an owner. I first ran it in shadow mode, then added engineer approval before reassignment.</p><a href="work/triage.html">Follow a ticket through review →</a></article>
+<div class="stories">
+<p class="ownership">I designed the database and synchronization pipelines for a new credit bureau service, then led its production rollout. Dealers needed to keep working on applications while either system could still receive updates.</p>
+<div id="systems"><p class="eyebrow">01 &nbsp; / &nbsp; Distributed systems</p>
+<article class="caseitem" id="rollback"><h4>One credit report, even when events repeat</h4>
+<p>A dealer can add a co-signer while an application is in progress. I grouped events by application in SQS FIFO and made consumers check for a prior request before writing. When we rolled back at <strong>roughly 20% of traffic</strong>, the old service could reuse existing reports.</p>
+<a href="work/rollback.html">Follow a change through both systems →</a></article>
+<article class="caseitem" id="schema"><h4>Adding credit attributes without changing four tables</h4>
+<p>Adding an attribute used to touch four tables. I consolidated roughly 30 Oracle tables into <strong>three PostgreSQL tables</strong>, kept relationships in columns and put variable attributes in JSONB. I led warehouse onboarding and wrote the field mappings other teams needed.</p>
+<a href="work/schema.html">See the schema trade-offs →</a></article>
+<article class="caseitem" id="latency"><h4>When is it safe to retry a credit request?</h4>
+<p>A timeout can mean the response was lost after a provider finished the work. I added checks for existing reports, classified retryable failures and used circuit breakers to protect the service during outages.</p><a href="work/credit.html">Compare three failure modes →</a></article>
 </div>
-<div id="systems"><p class="eyebrow">Distributed systems</p><h3>Credit services and data consistency</h3>
-<article class="caseitem" id="rollback"><h4>Keeping credit checks from running twice</h4><p>A dealer can change a co-signer while an application is in progress. I used SQS FIFO to order changes by application and made consumers check for an existing report before processing retries. Two-way synchronization let either service reuse the report.</p><a href="work/rollback.html">Trace a change in both directions →</a></article><article class="caseitem" id="latency"><h4>Keeping credit requests moving during provider outages</h4><p>I separated temporary failures from invalid requests, added backoff and used circuit breakers to limit calls to struggling providers. I also checked for a prior result before repeating a request.</p><a href="work/credit.html">Explore the retry decisions →</a></article><article class="caseitem" id="schema"><h4>Adding a credit attribute in one place</h4><p>Adding one credit attribute used to touch four tables. I consolidated roughly 30 Oracle tables into three PostgreSQL tables, kept the stable fields relational and moved variable attributes into JSONB. A new attribute could then be added through a single configuration change.</p><a href="work/schema.html">Compare the data models →</a></article></div>
-<div id="leadership"><p class="eyebrow">Technical leadership</p><article class="caseitem" id="platform"><h4>Coordinating a zero-downtime release across teams</h4><p>I coordinated the move from WebLogic to Tomcat across roughly ten teams. We tested sessions, database connections and message delivery separately before cutover. The migration retired <strong>182 WebLogic processors</strong> across production, QA and test.</p><a href="work/migration.html">See the cutover plan →</a></article></div><details class="story" id="operations"><summary>A service that could fail on its next deployment</summary><div><p>A service used during vehicle selection still referenced a retired JMS queue. It had been running for years without a deployment, so the dependency was easy to miss. I updated the integration, validated the service in QA and worked with DevOps to replace a manual deployment with an automated pipeline.</p></div></details><details class="story" id="freeze"><summary>Recovering from a frozen credit report</summary><div><p>Dealers had to re-enter application details when a credit freeze interrupted a request. I changed the flow so they could resume on the same page after the freeze was lifted. To assess the change, I compared support incidents from the five weeks before release with the three weeks after it.</p></div></details></div></article>
+<div id="ai"><p class="eyebrow">02 &nbsp; / &nbsp; Applied AI</p><h3>Deciding what the model gets to decide</h3>
+<article class="caseitem" id="pricing"><h4>Pricing recommendations within explicit rules</h4><p>I built the service that combines deal attributes with pricing rules and a Claude agent that recommends a strategy. Engineers can change an eligibility rule and test it independently of the model’s explanation.</p><a href="work/pricing.html">Try a rule change →</a></article>
+<article class="caseitem" id="triage"><h4>Giving engineers evidence before they route a ticket</h4>
+<p>Our team received roughly <strong>80 tickets a week</strong>. I built a Python and LangGraph workflow that gathers Dynatrace traces and read-only query results for Claude. I ran it in shadow mode first, then required an engineer’s approval before reassignment.</p>
+<a href="work/triage.html">See how the review works →</a></article>
+<div class="experiment"><p class="eyebrow">Independent experiment</p><p>When should a classifier ask for help? Change the threshold on a set of synthetic tickets and see which assignments it gets wrong.</p><a href="work/triage.html#evaluation">Run the evaluation →</a></div></div>
+<div id="leadership"><p class="eyebrow">03 &nbsp; / &nbsp; Technical leadership</p>
+<article class="caseitem" id="platform"><h4>Two lending applications, roughly ten teams, one cutover</h4><p>I led the WebLogic-to-Tomcat rollout across application, infrastructure, security and reliability teams. We validated sessions, connection pools and messaging separately. Both applications switched with <strong>zero downtime and zero production incidents</strong>.</p><a href="work/migration.html">How we verified the cutover →</a></article></div>
+<details class="story" id="operations"><summary>Catching a retired queue before the next release</summary><div><p>A service used during vehicle selection still referenced a retired JMS queue. It had been running for years without a deployment, so the dependency was easy to miss. I updated the integration, validated the service in QA and worked with DevOps to replace a manual deployment with an automated pipeline.</p></div></details><details class="story" id="freeze"><summary>Letting dealers resume after a credit freeze</summary><div><p>Dealers had to re-enter application details when a credit freeze interrupted a request. I changed the flow so they could resume on the same page after the freeze was lifted. To assess the change, I compared support incidents from the five weeks before release with the three weeks after it.</p></div></details></div></article>
 <article class="role" id="intern">
 <div class="employer"><p class="small">May – Aug 2024</p><h3>Credit Acceptance</h3><b>Software Engineering Intern</b><p class="stack">AWS Step Functions · Microservices</p></div>
 <div class="stories"><details class="story" id="orchestration" open><summary>Orchestrating credit decisions on AWS</summary><div><p>I built a microservice using AWS Step Functions to coordinate credit evaluation steps that previously ran through FICO orchestration. The change made credit evaluation <strong>40% faster</strong>.</p></div></details></div></article>
@@ -90,7 +117,7 @@
 </section>
 <div class="wrap lablink" id="projects"><a href="projects.html">Explore my independent projects and interactive demos →</a></div>
 </main><footer id="contact"><div class="wrap"><p class="eyebrow">Contact</p><h2>Get in touch<span>.</span></h2>
-<p>I’m based in Seattle and interested in backend infrastructure, reliability and applied AI.</p>
+<p>I’m based in Seattle. I’m interested in senior backend roles involving distributed systems, reliability and applied AI.</p>
 <div class="actions"><a class="primary" href="https://www.linkedin.com/in/chandannarayanappa/">Connect on LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a><a href="Chandan-Narayanappa.pdf" download>Download résumé ↓</a><a href="https://github.com/chandannarayanappa">GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
 <div class="row foot"><span>Chandan Narayanappa</span><a href="#top">Back to top ↑</a></div></div></footer>
 </body></html>

@@ -11,6 +11,9 @@
 
 <script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css">
 <script src="../scale.js" defer></script>
+<script defer src="../model.js"></script>
+<script defer src="../predict.js"></script>
+<script defer src="../evaluation.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -18,6 +21,21 @@
 <main id="main" class="essay wrap"><p class="eyebrow">AI operations &nbsp; / &nbsp; Credit Acceptance</p>
 <h1>Why I kept engineers in the ticket triage loop</h1><p class="lead">Our team received roughly 80 tickets a week. Most belonged elsewhere, but establishing that often took an engineer’s time.</p><p class="by">Chandan Narayanappa &nbsp; · &nbsp; LangGraph · Python · Claude</p>
 <h2>The hidden work was gathering evidence</h2><p>A short ticket description rarely established ownership. Engineers had to look for related traces, check service behavior and decide whether a symptom belonged to our team or another one.</p><h2>Give the agent a narrow job</h2><p>I built a Python workflow in LangGraph that paired ticket text with Dynatrace queries and read-only database checks. Claude used that evidence to suggest a route. I started in shadow mode so engineers could compare suggestions with their own decisions, then introduced approval before acting on them.</p><figure class="walk directed"><figcaption>Illustrative walkthrough</figcaption><div><span><a href="#step0" data-i="0">Ticket</a></span><span><a href="#step1" data-i="1">Evidence</a></span><span><a href="#step2" data-i="2">Review</a></span></div><section aria-live="polite"><p id="step0"><b>01 / Ticket</b>A fictional ticket says an application stopped loading. That symptom could come from more than one service.</p><p id="step1"><b>02 / Evidence</b>The workflow collects read-only evidence. A trace shows the first service completed its work, but a downstream request timed out.</p><p id="step2"><b>03 / Review</b>Claude proposes an owner based on the trace. An engineer checks the evidence and can reject the suggestion before the ticket moves.</p></section></figure>
-<h2>Why approval mattered</h2><p>The cost of sending a real incident to the wrong queue can exceed the time saved on many simple tickets. I kept a human decision point and treated missing evidence as a reason for review. A confident explanation alone could not establish ownership.</p><h2>From observation to approval</h2><p>Shadow mode let engineers compare the suggested team with their own choice without changing the queue. When I added approval, the workflow could assist with routing while the engineer retained the final call.</p>
-<aside id="note"><p class="eyebrow">Engineering note</p><p>Report both how often the model makes a recommendation and how often those recommendations are correct. A model that defers every difficult ticket can look accurate while saving very little time.</p></aside>
+<h2>A wrong assignment costs time</h2><p>Routing an incident to the wrong queue can delay a fix. During shadow mode, the suggestion had no effect on the ticket. When we introduced approval, engineers could still reject the suggested owner. A ticket with missing evidence stayed with a person for investigation.</p>
+<section id="evaluation"><p class="eyebrow">Independent project &nbsp; / &nbsp; Synthetic data</p>
+<h2>How often should a classifier ask for help?</h2>
+<p>I built a separate text classifier for this public experiment. It uses TF-IDF and logistic regression in the browser. The figures below describe this small experiment only. The workplace workflow above uses Claude and service evidence.</p>
+<div class="bench" hidden>
+<label for="corpus">Test set</label>
+<select id="corpus"><option value="challenge">12 challenge tickets</option><option value="eval">24 evaluation tickets</option></select>
+<label for="gap">Minimum lead over the next team</label>
+<select id="gap"><option selected value="0.15">15 percentage points</option><option value="0.5">50 percentage points</option><option value="0.65">65 percentage points</option></select>
+<p class="benchhelp">A closer score sends the ticket to review. The classifier also checks vocabulary and similarity to training examples.</p>
+<div id="numbers" aria-live="polite"></div>
+<p id="finding"></p>
+<details><summary>Inspect each prediction</summary><ol id="predictions"></ol></details>
+</div>
+<noscript>At a 15-point threshold, the classifier suggested a team for eight of twelve challenge tickets. Six assignments matched the labels. Four tickets went to review.</noscript>
+<h2>Why I inspect the misses</h2><p>At the 15-point setting, “Password reset for payroll” reaches the identity queue. The expected action is human review because payroll is outside the supported services. A stronger vocabulary match can still send a ticket to the wrong place.</p><p>For a larger evaluation I would track both the wrong assignments and the tickets left for people, split by team. A model can inflate precision by declining nearly every ticket.</p>
+<p><a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/triage">Inspect the model, training data and tests ↗</a></p></section>
 <a class="next" href="../index.html#triage">Back to experience →</a><a href="../#contact">Contact me →</a></main></body></html>

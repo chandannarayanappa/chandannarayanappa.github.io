@@ -372,3 +372,109 @@ figure.both span+span:before{content:'↔'}
 .sim #explain{min-height:4.8em}
 @media(max-width:800px){.sim #explain{min-height:0}}
 @media(max-height:700px){.jump{position:static}}
+
+/* Career pages */
+:root{--paper:#f8f8f4;--ink:#101c36;--body:#39465e;--blue:#2449ca;--line:#d7dce6;--mint:#c4d6ff;--night:#101c3c}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.profile>.night{color:var(--ink);background:linear-gradient(115deg,#f8f8f4 44%,#eceffb 100%)}
+.profile .night .bar{border-color:#d7ddea;height:74px}
+.profile .night .bar a,.profile .night .inline{color:var(--ink)}
+.profile .night .logo svg,.profile .night .eyebrow,.profile .night h1 span,.profile .specialty span{color:var(--blue)}
+.profile .night .bar .cv{border-color:#a0acc7;border-radius:9px}
+.profile .night .bar .cv:hover{background:#e0e7ff}
+.profile .night .hero{padding:46px 0;gap:5%;grid-template-columns:1.1fr 1fr}
+.profile .hero>div{min-width:0}
+.profile .night .hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.064em;font-size:clamp(3.3rem,7.45vw,6.05rem);line-height:.93;margin:24px 0}
+.profile .night .hero .specialty{font-size:clamp(1.25rem,2vw,1.64rem);letter-spacing:-.035em;font-weight:650;color:var(--ink)}
+.profile .night .hero .intro{color:var(--body);max-width:48ch;line-height:1.54}
+.profile .dot{background:var(--blue);box-shadow:0 0 0 4px #dce4ff}
+.profile .night .primary,footer .primary{background:var(--blue);border-radius:9px;color:white}
+.profile .night .primary:hover,footer .primary:hover{background:#183ba8}
+.profile .night .inline:hover,.profile .night .bar a:hover{color:var(--blue)}
+.profile .sim{background:radial-gradient(ellipse at 60% 30%,#1d3675,#101d40 66%);color:white;border:1px solid #1a2d57;box-shadow:0 16px 32px #1c347d20;border-radius:20px;padding:22px 25px}
+.simbody svg{max-height:220px}
+.simbody text{fill:#fff;font:600 16px system-ui}
+.simbody text.state{fill:#b2cdff;font:15px var(--mono)}
+.sim .edge{stroke:#ccf49d;stroke-width:2.6}
+.sim[data-active="1"] #suggestion,.sim[data-active="2"] #decision{fill:#ffce76}
+.sim .small,.sim .row span{color:#c0d4ff}
+.sim .row:last-child{border-color:#415781}
+.sim .switches button{background:#172c57;border-color:#536ca2;color:white}
+.sim .switches button[aria-pressed="true"]{background:#d8e6ff;color:#102556;border-color:#d8e6ff}
+.sim .switches button:hover{border-color:white}
+.sim #explain{color:#d3def3;min-height:4.5em}
+.profile .night .sim a{color:#d9e8ff}
+#advance{background:#c9fcac;color:#162e43;border-radius:8px}
+#advance:hover{background:#e4ffcf}
+.profile .night .impact{border-color:#c6cfdf;padding:26px 0 32px}
+.profile .night .impact a{color:var(--ink)}
+.profile .impact small,.profile .impact span{color:#42516d}
+.profile .impact a+a{border-color:#c6cfdf}
+.profile .impact a:hover strong{color:var(--blue)}
+.profile .impact a strong{font-variant-numeric:tabular-nums;letter-spacing:-.052em}
+.profile main section.wrap{padding:64px 0}
+.profile .career{max-width:1160px}
+.profile .career h2,footer h2,.essay h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.047em}
+.profile .timeline{grid-template-columns:25% minmax(0,1fr);gap:7%}
+.profile .jump{gap:0;background:transparent}
+.profile .jump a{border:0;border-left:3px solid #d6dceb;background:transparent;font-size:1rem;padding:12px 17px;line-height:1.4;border-radius:0}
+.profile .jump a small{margin-top:3px;font-size:.75rem}
+.profile .jump a:hover{color:var(--blue)}
+.profile .jump a[aria-current]{color:#183da3;background:#e9efff;border-color:#325be8}
+.profile .jump a[aria-current] small,.profile .stack{color:#495f8e}
+.profile .positions{max-width:755px}
+.profile .positions .employer h3{font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.044em}
+.ownership{font-size:1.19rem;line-height:1.56;letter-spacing:-.018em;color:var(--ink)}
+.profile #systems,.profile #leadership{padding-top:22px}
+.profile .caseitem{padding:22px 0}
+.profile .caseitem h4{font-size:clamp(1.25rem,2vw,1.52rem)}
+.profile #ai{background:#e9eeff;color:var(--ink);padding:clamp(18px,3.4vw,36px)}
+#ai .caseitem{border-color:#becce8}
+#ai p{color:#364565}
+#ai .caseitem h4,#ai strong{color:var(--ink)}
+#ai .eyebrow,#ai a{color:#1b42b8}
+.experiment{border-top:1px solid #bfcce9;padding-top:20px}
+.essay figure{background:radial-gradient(ellipse at 70% 10%,#1e396f,#101d40 70%)}
+.essay .walk span a{border-color:#7087b7}
+.essay .walk span a:hover{background:#2b4881;color:white}
+.essay .walk span a[aria-current]{background:#c9fcac;border-color:#c9fcac;color:#122344}
+.essay aside{background:#eaf0ff}
+.essay p+p{margin-top:14px}
+.essay a.next{margin-top:36px}
+.bench{border:1px solid #c6d4ed;background:#edf2ff;border-radius:15px;padding:clamp(15px,4vw,28px);margin:24px auto}
+.bench label{display:block;font-size:.94rem;font-weight:650;margin:16px 0 6px}
+.bench label:first-child{margin-top:0}
+.bench select{display:block;width:100%;min-height:46px;padding:9px;border-radius:8px;background:white;border:1px solid #95a4bd;font:inherit;font-size:1rem;color:var(--ink)}
+.bench select:focus-visible{outline:3px solid #a45712}
+.bench .benchhelp{font-size:.92rem;margin-top:12px}
+#numbers{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;margin:22px 0 12px;padding-top:18px;border-top:1px solid #b1c3e2}
+#numbers div{font-size:.94rem}
+#numbers b{display:block;font-size:1.96rem;line-height:1.2;color:var(--blue)}
+.bench details{margin-top:20px}
+.bench summary{font-weight:650;color:var(--blue)}
+.bench li{padding:8px 0;font-size:1rem}
+.bench ol{padding-left:24px}
+.bench .miss{color:#8a3613}
+#verdict{margin-top:19px;border-left:4px solid currentColor;padding-left:12px}
+.bench .ok{color:#066148}
+@media(max-width:1020px){.profile .night .hero{gap:3%}.profile .sim{padding:17px}.profile .sim .switches button{padding-inline:10px}.profile .night .inline{margin-left:3px}}
+@media(max-width:860px){.profile .night .hero{grid-template-columns:1fr;gap:30px}.profile .night .hero h1{font-size:clamp(2.8rem,13vw,5.5rem)}.profile .night .hero .intro{max-width:56ch}.profile .sim{padding:22px}.profile .night .hero{padding:36px 0}.profile .jump{border:0}}
+@media(max-width:620px){
+.profile .night .bar{height:auto}.profile .night .bar nav{border-color:#c8d1e1}
+.profile .night .hero{padding:28px 0;gap:23px}.profile .night .hero h1{margin:16px 0}
+.profile .night .hero .intro{font-size:1rem}
+.profile .night .hero .specialty{font-size:1.14rem}
+.profile .sim{padding:16px}
+.profile .sim .switches button{padding-inline:4px}
+.profile .sim .row{gap:8px}
+.profile .sim .small,.profile .sim .row span{font-size:.65rem}
+.profile .night .impact{padding:20px 0}
+.profile .impact span{font-size:.79rem}
+.profile .jump a{padding:10px 8px;font-size:.85rem}
+.profile .jump a small{font-size:.66rem}
+.profile main section.wrap{padding:38px 0}
+.profile .stories{font-size:1rem}
+.profile .ownership{font-size:1.08rem}
+.profile #ai h3{font-size:1.6rem}
+}
+@media(max-width:365px){.profile .hero .actions{gap:6px}.profile .sim{padding:12px}.profile .sim .switches button{font-size:.65rem}.profile .sim .row span{font-size:.58rem}}

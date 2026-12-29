@@ -1,7 +1,7 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const stages = [
-  ['Which team should investigate?', 'A trace points to our service. Claude suggests our team and an engineer confirms ownership.', 'Local error', 'Our team', 'Confirm', 'Next example →'],
+  ['Who owns a stalled page?', 'A trace points to our service. Claude suggests our team and an engineer confirms ownership.', 'Local error', 'Our team', 'Confirm', 'Next example →'],
   ['Follow the downstream call', 'Our service responded, but the next call timed out. Claude suggests a downstream team. An engineer checks the trace before routing the ticket.', 'Timeout', 'Other team', 'Review', 'Next example →'],
   ['When evidence is missing', 'The ticket alone cannot establish ownership. The engineer requests more context before assigning it.', 'Missing', 'No owner', 'Investigate', 'Start again']
 ];
@@ -35,7 +35,7 @@ function currentRole(){
 const orchestration=byId('orchestration');
 function revealStory(){if(location.hash==='#orchestration')orchestration.open=true;}
 window.addEventListener('hashchange',revealStory);
-document.querySelector('.impact a[href="#orchestration"]').addEventListener('click',reveal=>{orchestration.open=true;});
+document.querySelector('.impact a[href="#orchestration"]').addEventListener('click',()=>{orchestration.open=true;});
 revealStory();
 window.addEventListener('scroll',currentRole,{passive:true});
 window.addEventListener('resize',currentRole);
