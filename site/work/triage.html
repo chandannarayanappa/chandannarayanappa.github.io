@@ -6,18 +6,18 @@
 <meta name="description" content="I built a Python and LangGraph workflow to investigate incoming tickets before suggesting an owner.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Why I kept engineers in the ticket triage loop · Chandan Narayanappa</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=cb7a443f1c">
 
 
-<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css">
+<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css?v=feaab942be">
 <script src="../scale.js" defer></script>
 <script defer src="../model.js"></script>
-<script defer src="../predict.js"></script>
-<script defer src="../evaluation.js"></script>
+<script defer src="../predict.js?v=9c4c4b663c"></script>
+<script defer src="../evaluation.js?v=a4123cf953"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#triage">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf" download>Résumé ↓</a></div></header>
+<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#triage">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf?v=2892ad5079" download>Résumé ↓</a></div></header>
 <main id="main" class="essay wrap"><p class="eyebrow">AI operations &nbsp; / &nbsp; Credit Acceptance</p>
 <h1>Why I kept engineers in the ticket triage loop</h1><p class="lead">Our team received roughly 80 tickets a week. Most belonged elsewhere, but establishing that often took an engineer’s time.</p><p class="by">Chandan Narayanappa &nbsp; · &nbsp; LangGraph · Python · Claude</p>
 <h2>The hidden work was gathering evidence</h2><p>A short ticket description rarely established ownership. Engineers had to look for related traces, check service behavior and decide whether a symptom belonged to our team or another one.</p><h2>Give the agent a narrow job</h2><p>I built a Python workflow in LangGraph that paired ticket text with Dynatrace queries and read-only database checks. Claude used that evidence to suggest a route. I started in shadow mode so engineers could compare suggestions with their own decisions, then introduced approval before acting on them.</p><figure class="walk directed"><figcaption>Illustrative walkthrough</figcaption><div><span><a href="#step0" data-i="0">Ticket</a></span><span><a href="#step1" data-i="1">Evidence</a></span><span><a href="#step2" data-i="2">Review</a></span></div><section aria-live="polite"><p id="step0"><b>01 / Ticket</b>A fictional ticket says an application stopped loading. That symptom could come from more than one service.</p><p id="step1"><b>02 / Evidence</b>The workflow collects read-only evidence. A trace shows the first service completed its work, but a downstream request timed out.</p><p id="step2"><b>03 / Review</b>Claude proposes an owner based on the trace. An engineer checks the evidence and can reject the suggestion before the ticket moves.</p></section></figure>

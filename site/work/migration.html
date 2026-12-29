@@ -6,15 +6,15 @@
 <meta name="description" content="I coordinated roughly ten teams to replace a runtime, messaging infrastructure and connection pools.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Moving two applications with zero downtime · Chandan Narayanappa</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=cb7a443f1c">
 
 
-<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css">
+<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css?v=feaab942be">
 <script src="../scale.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#platform">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf" download>Résumé ↓</a></div></header>
+<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#platform">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf?v=2892ad5079" download>Résumé ↓</a></div></header>
 <main id="main" class="essay wrap"><p class="eyebrow">Platform modernization &nbsp; / &nbsp; Credit Acceptance</p>
 <h1>Moving two applications with zero downtime</h1><p class="lead">Replacing an application server meant taking responsibility for the services that the old runtime had provided quietly for years.</p><p class="by">Chandan Narayanappa &nbsp; · &nbsp; Java · Tomcat · ActiveMQ</p>
 <h2>The application boundary was bigger than the code</h2><p>Two lending applications relied on WebLogic for deployment, messaging and database connections. A successful startup on Tomcat would tell us little about whether a dealer could finish a transaction or whether a downstream service would receive its message.</p><h2>Make each dependency explicit</h2><p>I coordinated the migration across roughly ten teams. We replaced WebLogic messaging with ActiveMQ, moved from EAR to WAR packaging and configured application-managed connection pools. I worked with partner teams to exercise integrations in lower environments before production.</p><figure class="walk paths"><figcaption>Migration checks</figcaption><div><span><a href="#step0" data-i="0">Application packaging</a></span><span><a href="#step1" data-i="1">Messaging</a></span><span><a href="#step2" data-i="2">Connections</a></span></div><section aria-live="polite"><p id="step0"><b>01 / Application packaging</b>WebLogic packaged the applications as EAR files. I moved them to WAR files for Tomcat and checked session behavior across the change.</p><p id="step1"><b>02 / Messaging</b>We replaced WebLogic messaging with ActiveMQ. The important test was whether a downstream consumer received the message a dealer action produced.</p><p id="step2"><b>03 / Connections</b>We moved connection pooling into the application. I checked pool usage as well as the result of the transaction before switching traffic.</p></section></figure>

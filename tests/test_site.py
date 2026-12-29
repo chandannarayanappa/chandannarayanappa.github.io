@@ -33,7 +33,7 @@ class Page(HTMLParser):
             self.headings += 1
         if tag == "img":
             self.links.append(attrs["src"])
-        if tag == "script" and attrs.get("src") in self.allowed:
+        if tag == "script" and urlsplit(attrs.get("src", "")).path in self.allowed:
             self.links.append(attrs["src"])
         elif tag in {"script", "form", "iframe"}:
             raise ValueError(f"Unexpected dynamic element {tag}")

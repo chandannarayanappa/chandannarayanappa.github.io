@@ -6,15 +6,15 @@
 <meta name="description" content="How I handled retries, uncertain responses and provider outages for a lending service.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>When is it safe to retry a credit request? · Chandan Narayanappa</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=cb7a443f1c">
 
 
-<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css">
+<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css?v=feaab942be">
 <script src="../scale.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#latency">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf" download>Résumé ↓</a></div></header>
+<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#latency">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf?v=2892ad5079" download>Résumé ↓</a></div></header>
 <main id="main" class="essay wrap"><p class="eyebrow">Reliability &nbsp; / &nbsp; Credit Acceptance</p>
 <h1>When is it safe to retry a credit request?</h1><p class="lead">A dealer waiting for a credit evaluation experiences the combined behavior of our service and the providers behind it.</p><p class="by">Chandan Narayanappa &nbsp; · &nbsp; Java · External APIs · Resilience</p>
 <h2>One slow dependency affects other applications</h2><p>A request that waits on an external provider occupies resources. If callers keep retrying a failing operation, an isolated provider problem can spread to other requests that would otherwise complete.</p><h2>Classify failures before retrying</h2><p>I built provider integrations with circuit breakers and retry handling. I separated transient failures from requests that would fail again with the same input. For repeat requests I checked whether we already had a credit pull that could be reused.</p><figure class="walk paths"><figcaption>Retry scenarios</figcaption><div><span><a href="#step0" data-i="0">Invalid input</a></span><span><a href="#step1" data-i="1">Temporary fault</a></span><span><a href="#step2" data-i="2">Lost response</a></span></div><section aria-live="polite"><p id="step0"><b>01 / Invalid input</b>An input is incomplete. Repeating the identical request cannot fix it, so the caller needs a clear validation error.</p><p id="step1"><b>02 / Temporary fault</b>A provider is temporarily unavailable. Back off between safe retries. A circuit breaker can pause further attempts when failures persist.</p><p id="step2"><b>03 / Lost response</b>A timeout can happen after processing. Check for a saved result first. A missing local result alone cannot prove that the provider did no work.</p></section></figure>

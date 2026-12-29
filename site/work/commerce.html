@@ -6,15 +6,15 @@
 <meta name="description" content="At Flipkart, I worked on search, list-based shopping and a feedback platform handling over 500,000 events a day.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>What search misses about a grocery list · Chandan Narayanappa</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=cb7a443f1c">
 
 
-<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css">
+<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css?v=feaab942be">
 <script src="../scale.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#search">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf" download>Résumé ↓</a></div></header>
+<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#search">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf?v=2892ad5079" download>Résumé ↓</a></div></header>
 <main id="main" class="essay wrap"><p class="eyebrow">E-commerce &nbsp; / &nbsp; Flipkart (Walmart Group)</p>
 <h1>What search misses about a grocery list</h1><p class="lead">Searching for one item and shopping from a list are different tasks. A useful grocery experience has to keep the shopper’s progress visible across multiple searches.</p><p class="by">Chandan Narayanappa &nbsp; · &nbsp; Spring Boot · Hibernate · Search</p>
 <h2>Keep the list intact</h2><p>At Flipkart, I worked on search, sorting and filtering. I also built a service for customers assembling grocery orders from a shopping list. That meant treating the list as a unit of work while each item could have several product matches.</p><h2>Separate discovery from feedback</h2><p>I built the list-based shopping service with Spring Boot and Hibernate. Alongside that work I developed a feedback platform that gave product teams a way to spot recurring issues across customer sessions.</p><figure class="walk directed"><figcaption>Illustrative walkthrough</figcaption><div><span><a href="#step0" data-i="0">Shopping list</a></span><span><a href="#step1" data-i="1">Search</a></span><span><a href="#step2" data-i="2">Basket</a></span></div><section aria-live="polite"><p id="step0"><b>01 / Shopping list</b>A shopper starts with three items. Keeping the list together lets them move between searches without losing progress.</p><p id="step1"><b>02 / Search</b>One item has several matches. A useful result for that item still leaves the rest of the list to resolve.</p><p id="step2"><b>03 / Basket</b>If a key item is missing, the shopper may leave. Checking basket completion alongside relevance can reveal this gap.</p></section></figure>

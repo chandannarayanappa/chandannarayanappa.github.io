@@ -6,15 +6,15 @@
 <meta name="description" content="I built a service that combines structured deal data, business rules and a Claude agent.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Which pricing decisions belong in code? · Chandan Narayanappa</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=cb7a443f1c">
 
 
-<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css">
+<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css?v=feaab942be">
 <script src="../scale.js" defer></script>
-<script src="../rule.js" defer></script></head>
+<script src="../rule.js?v=861eabf0e3" defer></script></head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#pricing">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf" download>Résumé ↓</a></div></header>
+<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#pricing">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf?v=2892ad5079" download>Résumé ↓</a></div></header>
 <main id="main" class="essay wrap"><p class="eyebrow">Applied AI &nbsp; / &nbsp; Credit Acceptance</p>
 <h1>Which pricing decisions belong in code?</h1><p class="lead">A useful pricing recommendation has to account for the details of the current application and the business rules that apply to it.</p><p class="by">Chandan Narayanappa &nbsp; · &nbsp; Claude · Java · Decision support</p>
 <h2>Separating eligibility from explanation</h2><p>I built the service that combines deal attributes, pricing models and explicit rules. The service determines which strategies are available. A Claude agent uses that context to recommend a strategy for the application.</p><p>This split gave me two different testing problems. A rule change has a predictable effect on the available set. The agent’s language can vary while the recommendation still has to respect that set.</p><figure class="walk directed"><figcaption>Illustrative walkthrough</figcaption><div><span><a href="#step0" data-i="0">Deal inputs</a></span><span><a href="#step1" data-i="1">Pricing rules</a></span><span><a href="#step2" data-i="2">Claude agent</a></span></div><section aria-live="polite"><p id="step0"><b>01 / Deal inputs</b>In this fictional example, two strategies, A and B, are available for comparison. The service receives a change to one deal attribute.</p><p id="step1"><b>02 / Pricing rules</b>The changed attribute makes B unavailable under an example rule. This is a deterministic check that can run in a unit test.</p><p id="step2"><b>03 / Claude agent</b>Only A remains available in the example. A recommendation for B would fail the rule check, even with a convincing explanation.</p></section></figure>
