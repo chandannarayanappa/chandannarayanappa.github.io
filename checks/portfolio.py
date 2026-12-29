@@ -13,7 +13,22 @@ with sync_playwright() as pw:
   t.emulate_media(reduced_motion="reduce")
   t.goto(Path('site/index.html').resolve().as_uri())
   assert t.evaluate('document.documentElement.scrollWidth')<=width
+  t.click('[data-stage="1"]')
+  assert t.inner_text('#suggestion') == 'Other team'
+  t.click('[data-stage="2"]')
+  assert t.inner_text('#decision') == 'Investigate'
+  t.click('#advance')
+  assert t.inner_text('#suggestion') == 'Our team'
   t.click('a.primary')
+  t.wait_for_url('**/index.html#experience')
+  t.click('#pricing a')
+  t.click('a[data-i="2"]')
+  assert t.is_visible('#step2') and not t.is_visible('#step0')
+  t.click('a.next')
+  t.wait_for_url('**/index.html#pricing')
+  t.click('a[href="projects.html"]')
+  t.wait_for_url('**/projects.html')
+  assert t.evaluate('document.documentElement.scrollWidth')<=width
   for i in range(4):t.click('#step')
   assert 'duplicate' in t.inner_text('#story')
   t.click('#back')
@@ -24,7 +39,7 @@ with sync_playwright() as pw:
   assert t.inner_text('#team').lower()=='human review'
   t.fill('#question','card charged twice')
   assert t.inner_text('#team').lower()=='payments'
-  t.click('summary')
+  t.click('.farm summary')
   with t.expect_download() as d:t.click('.cv')
   assert d.value.suggested_filename.endswith('.pdf')
   print('Pass',width)

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A single new credit attribute meant changes across four tables. I redesigned the model around the parts of the data that change together.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How I simplified a credit data model · Chandan Narayanappa</title>
+<link rel="stylesheet" href="../style.css">
+
+
+<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css">
+<script src="../scale.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#schema">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf" download>Résumé ↓</a></div></header>
+<main id="main" class="essay wrap"><p class="eyebrow">Data modeling &nbsp; / &nbsp; Credit Acceptance</p>
+<h1>How I simplified a credit data model</h1><p class="lead">A single new credit attribute meant changes across four tables. I redesigned the model around the parts of the data that change together.</p><p class="by">Chandan Narayanappa · Oracle · Aurora PostgreSQL · JSONB · jOOQ</p>
+<h2>What needed to stay consistent</h2><p>The application, warehouse and analytics teams relied on the same credit data. A smaller schema would only help if every reader could still identify the applicant, report and score correctly.</p><h2>Choosing what belongs in a column</h2><p>I kept identifiers and relationships in relational columns. I used JSONB for variable attributes and parser notes. That let us keep a stable structure for common queries and configure new attributes without changing several tables.</p><figure class="walk directed"><figcaption>Illustrative walkthrough</figcaption><div><span><a href="#step0" data-i="0">Oracle</a></span><span><a href="#step1" data-i="1">PostgreSQL</a></span><span><a href="#step2" data-i="2">Analytics</a></span></div><section aria-live="polite"><p id="step0"><b>01 / Oracle</b>A variable attribute arrives. In the old model, the change touched four tables and their associated queries.</p><p id="step1"><b>02 / PostgreSQL</b>Stable identifiers remain in columns. A new variable attribute can be mapped into JSONB through configuration.</p><p id="step2"><b>03 / Analytics</b>Compare the same application in both models. Check that downstream readers can still identify the right applicant and read the same score.</p></section></figure>
+<h2>The cost of flexibility</h2><p>A normal column gives every reader a name and a type. A flexible document puts more responsibility on the mapping code. I worked with downstream consumers to validate the new representation, including how they identified the primary applicant.</p><h2>One change instead of four</h2><p>We consolidated roughly 30 Oracle tables into three PostgreSQL tables. Adding a variable attribute became one configuration change. The practical benefit was reducing the number of places that had to change together.</p>
+<aside><p class="eyebrow">Engineering note</p><p>Start with the queries consumers need to keep running. Use the rate of change of each field to decide how tightly to define its structure.</p></aside>
+<a class="next" href="../index.html#schema">Back to experience →</a><a href="../#contact">Contact me →</a></main></body></html>

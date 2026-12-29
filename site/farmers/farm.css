@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.65 system-ui,sans-serif;background:#f6f3e9;color:#193c32}
+body{margin:0;font:1.0625rem/1.65 system-ui,sans-serif;background:#f6f3e9;color:#193c32}
 .wrap{width:min(810px,93%);margin:auto}
 header{background:#103c32 url(fields.svg) right bottom/auto 70% no-repeat;color:white;padding:18px 0 34px}
 header p{max-width:54%;margin:0}
@@ -29,12 +29,12 @@ fieldset+fieldset legend{background:#874418}
 #result strong{font-size:1.3rem}
 .fine,footer{font-size:.91rem;color:#476259;margin:14px 0}
 footer{text-align:center;padding-bottom:28px}
-@media(max-width:620px){header{background-size:auto 72px;padding-bottom:75px}header p{max-width:100%}.pair{gap:8px}fieldset{padding:8px}fieldset label{font-size:.84rem}legend{font-size:.87rem;padding:4px 7px}select{padding:5px;font-size:.88rem}.tabs{gap:10px;font-size:.85rem}.pair:first-of-type{grid-template-columns:1fr}body{font-size:16px}}
+@media(max-width:620px){header{background-size:auto 72px;padding-bottom:75px}header p{max-width:100%}.pair{gap:8px}fieldset{padding:8px}fieldset label{font-size:.84rem}legend{font-size:.87rem;padding:4px 7px}select{padding:5px;font-size:.88rem}.tabs{gap:10px;font-size:.85rem}.pair:first-of-type{grid-template-columns:1fr}body{font-size:1rem}}
 
 [hidden]{display:none!important}
 #fallback{padding:1rem 0}
 #fallback a{display:inline-block;padding:8px 0}
-input[type=number],#question,select{font-size:16px}
+input[type=number],#question,select{font-size:1rem}
 #cards,#result{scroll-margin:20px}
 #cards a{display:inline-block;min-height:44px;padding:8px 0}
 header button{color:#103c32;background:#fff}

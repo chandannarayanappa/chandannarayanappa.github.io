@@ -10,8 +10,12 @@ PROJECTS = {"foodbridge", "accesscheck", "reliefmesh", "civiclens", "carbonwise"
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
-        self.allowed = {"farmers/index.html": ("farm.js", "resources.js"),
-                        "index.html": ("model.js", "demos.js")}.get(path.relative_to(SITE).as_posix(), ())
+        rel = path.relative_to(SITE)
+        self.allowed = {
+            "farmers/index.html": ("farm.js", "resources.js", "../scale.js"),
+            "index.html": ("career.js", "scale.js"),
+            "projects.html": ("model.js", "demos.js", "scale.js"),
+        }.get(rel.as_posix(), ("../walk.js", "../scale.js") if rel.parent == Path("work") else ("../scale.js",))
         self.ids = []
         self.links = []
         self.headings = 0
@@ -35,8 +39,16 @@ class Page(HTMLParser):
 
 class SiteTest(unittest.TestCase):
     def test_all_project_examples_listed(self):
-        page = Page(SITE / "index.html")
+        page = Page(SITE / "projects.html")
         self.assertEqual({Path(link).stem for link in page.links if link.startswith("examples/")}, PROJECTS)
+
+    def test_engineering_stories(self):
+        page = Page(SITE / "index.html")
+        stories = {Path(link).stem for link in page.links if link.startswith("work/")}
+        self.assertEqual(stories, {"pricing", "triage", "feedback", "credit", "commerce",
+                                   "schema", "migration", "rollback"})
+        for case in stories:
+            self.assertIn("../walk.js", Page(SITE / "work" / (case + ".html")).links)
 
     def test_all_internal_links_and_anchors(self):
         for path in SITE.rglob("*.html"):
@@ -66,6 +78,6 @@ class FarmerToolsTest(unittest.TestCase):
     def test_page_uses_only_local_scripts(self):
         html = (SITE / "farmers/index.html").read_text()
         self.assertIn("script-src 'self'", html)
-        self.assertEqual(html.count("<script"), 2)
+        self.assertEqual(html.count("<script"), 3)
         self.assertIn('src="farm.js"', html)
         self.assertIn('src="resources.js"', html)

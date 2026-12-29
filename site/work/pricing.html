@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="I built a service that combines structured deal data, business rules and a Claude agent.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Which pricing decisions belong in code? · Chandan Narayanappa</title>
+<link rel="stylesheet" href="../style.css">
+
+
+<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css">
+<script src="../scale.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#pricing">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf" download>Résumé ↓</a></div></header>
+<main id="main" class="essay wrap"><p class="eyebrow">Applied AI &nbsp; / &nbsp; Credit Acceptance</p>
+<h1>Which pricing decisions belong in code?</h1><p class="lead">A useful pricing recommendation has to account for the details of the current application and the business rules that apply to it.</p><p class="by">Chandan Narayanappa &nbsp; · &nbsp; Claude · Java · Decision support</p>
+<h2>The model needs context</h2><p>The same suggestion can have different implications for two applications. I worked on a strategy service that combined deal attributes, pricing models and business rules so recommendations could reflect the current application.</p><h2>Structure the decision inputs</h2><p>I built the service and a Claude agent that uses this context to suggest a deal strategy. I kept pricing logic in explicit rules. That gives engineers a place to inspect business behavior independently from the wording of the model response.</p><figure class="walk directed"><figcaption>Illustrative walkthrough</figcaption><div><span><a href="#step0" data-i="0">Deal inputs</a></span><span><a href="#step1" data-i="1">Pricing rules</a></span><span><a href="#step2" data-i="2">Claude agent</a></span></div><section aria-live="polite"><p id="step0"><b>01 / Deal inputs</b>In this fictional example, two strategies, A and B, are available for comparison. The service receives a change to one deal attribute.</p><p id="step1"><b>02 / Pricing rules</b>The changed attribute makes B unavailable under an example rule. This is a deterministic check that can run in a unit test.</p><p id="step2"><b>03 / Claude agent</b>Only A remains available in the example. A recommendation for B would fail the rule check, even with a convincing explanation.</p></section></figure>
+<h2>Where I draw the boundary</h2><p>Consider a rule that makes an option unavailable. The application can test that rule directly. Asking a language model to remember every exclusion would make a rule change harder to verify. I use the model for context-aware recommendations and keep the rules independently testable.</p><h2>How I would evaluate this system</h2><p>I would replay de-identified examples across rule versions, count incompatible recommendations and check whether changing one relevant attribute changes the answer appropriately.</p>
+<aside id="note"><p class="eyebrow">Engineering note</p><p>Use paired examples to separate rule adherence from fluency. An answer can read well while suggesting an unavailable option.</p></aside>
+<a class="next" href="../index.html#pricing">Back to experience →</a><a href="../#contact">Contact me →</a></main></body></html>

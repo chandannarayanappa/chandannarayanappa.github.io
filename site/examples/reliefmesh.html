@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReliefMesh example · Chandan Narayanappa</title><link rel="stylesheet" href="../style.css">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'"></head>
-<body><main class="wrap report"><a href="../#projects">← All projects</a><h1>ReliefMesh</h1><p>Compare relief inventory with reported needs by site and supply.</p>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="../scale.css">
+<script src="../scale.js" defer></script>
+</head>
+<body><main class="wrap report"><a href="../projects.html#projects">← All projects</a><h1>ReliefMesh</h1><p>Compare relief inventory with reported needs by site and supply.</p>
 <p class="topic">Synthetic example</p><h2>Transfer review</h2><div class="review" tabindex="0" role="region" aria-label="Transfer review"><table><thead><tr><th scope="col">Action</th><th scope="col">Supply</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Units</th></tr></thead><tbody><tr><td>Review transfer</td><td>Water cases</td><td>West Hub</td><td>North Hub</td><td>4</td></tr><tr><td>Source externally</td><td>Water cases</td><td>—</td><td>North Hub</td><td>2</td></tr></tbody></table></div><p>The plan matches exact supply names in alphabetical site order. Confirm units, stock, transport and local priorities before any transfer. The calculation assumes all sites can exchange supplies.</p><a href="https://github.com/chandannarayanappa/reliefmesh">Run with your own data ↗</a><h2>Synthetic example result</h2><pre>[
   {
     &quot;Site&quot;: &quot;North Hub&quot;,

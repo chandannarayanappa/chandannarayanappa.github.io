@@ -66,3 +66,4 @@ function draw(){
 el('step').onclick=()=>{position=(position+1)%frames.length;draw()};
 el('back').onclick=()=>{position=Math.max(0,position-1);draw()};
 draw();
+

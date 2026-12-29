@@ -3,94 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Chandan Narayanappa, Seattle software engineer working on distributed systems and applied AI. Try an inventory replication demo and a local ticket classifier.">
+<meta name="description" content="Chandan Narayanappa, Seattle software engineer working on distributed systems and applied AI. Experience at Credit Acceptance, Flipkart (Walmart Group) and Philips.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Chandan Narayanappa — Distributed systems &amp; applied AI</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="model.js"></script>
-<script defer src="demos.js"></script>
+
+<script defer src="career.js"></script>
+<link rel="stylesheet" href="scale.css">
+<script src="scale.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar">
-<a class="logo" href="#top" aria-label="Chandan Narayanappa, back to top"><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="currentColor" d="M16 0 32 8 16 16 0 8ZM0 11 15 19V34L0 26ZM17 19 32 11V26L17 34Z"/></svg>CN</a>
-<nav aria-label="Portfolio"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-<a class="outline cv" href="Chandan-Narayanappa.pdf" download>Résumé ↓</a>
-</div></header>
-<main id="main">
-<div class="wrap hero">
-<div>
-<p class="eyebrow"><span class="dot"></span> Software engineer &nbsp; / &nbsp; Seattle, WA</p>
+<div class="night"><header><div class="wrap bar">
+<a class="logo" href="#top" aria-label="Chandan Narayanappa home"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a>
+<nav aria-label="Portfolio"><a href="#experience">Experience</a><a href="#ai">Applied AI</a><a href="#contact">Contact</a></nav>
+<a class="outline cv" href="Chandan-Narayanappa.pdf" download>Résumé ↓</a></div></header>
+<div id="main">
+<div class="wrap hero"><div>
+<p class="eyebrow"><span class="dot"></span> Software Engineer II &nbsp; / &nbsp; Seattle, WA</p>
 <h1>Chandan<br>Narayanappa<span>.</span></h1>
-<p class="intro">I build distributed systems and applied AI tools. At Credit Acceptance, I work on the services behind lending decisions and keep them running through migrations.</p>
-<div class="actions"><a class="primary" href="#projects">Explore projects ↓</a><a class="outline" href="https://github.com/chandannarayanappa">GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a><a class="inline" href="https://www.linkedin.com/in/chandannarayanappa/">LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+<p class="specialty">Distributed Systems <span>+</span> Applied AI</p>
+<p class="intro">I build systems that help lenders evaluate credit and AI tools that recommend pricing strategies and investigate support tickets. At Flipkart, I built a feedback platform that processed over 500,000 events a day.</p>
+<div class="actions"><a class="primary" href="#experience">View experience ↓</a><a class="inline" href="https://www.linkedin.com/in/chandannarayanappa/">LinkedIn<svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a><a class="inline" href="https://github.com/chandannarayanappa">GitHub<svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div></div>
+<section class="sim" aria-label="Interactive ticket triage example">
+<div class="row"><span class="small">AI ticket triage</span><span class="small">Illustrative example</span></div>
+<div class="simbody">
+<svg viewBox="0 0 440 176" aria-hidden="true">
+<defs><pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#467170"/></pattern></defs>
+<rect width="440" height="176" fill="url(#grid)"/>
+<path class="edge source" d="M220 49V96"/>
+<path class="edge result" d="M220 49V65Q220 72 210 72H82Q76 72 76 82V99"/>
+<path class="edge manual" d="M220 49V65Q220 72 230 72H358Q364 72 364 82V99"/>
+<g class="node"><rect x="102" y="5" width="236" height="44" rx="10"/><text x="220" y="32">Ticket · Page stalled</text></g>
+<g class="node evidence"><rect x="5" y="98" width="140" height="69" rx="10"/><text x="75" y="124">Trace</text><text x="75" y="148" id="signal">Local error</text></g>
+<g class="node agent"><rect x="150" y="98" width="140" height="69" rx="10"/><text x="220" y="124">Claude</text><text x="220" y="148" id="suggestion">Our team</text></g>
+<g class="node decision"><rect x="295" y="98" width="140" height="69" rx="10"/><text x="365" y="124">Engineer</text><text x="365" y="148" id="decision">Confirm</text></g>
+</svg></div>
+<div class="switches" role="group" aria-label="Choose a trace result" hidden>
+<button data-stage="0" aria-pressed="true">Local error</button>
+<button data-stage="1" aria-pressed="false">Timeout</button>
+<button data-stage="2" aria-pressed="false">No trace</button>
 </div>
-<img class="system" width="600" height="468" src="system.svg" alt="Isometric illustration of an API, service, message queue and data store">
-</div>
+<div aria-live="polite"><h3 id="actionTitle">Which team should investigate?</h3>
+<p id="explain">A trace points to our service. Claude suggests our team and an engineer confirms ownership.</p></div>
+<div class="row"><a href="work/triage.html">How I built it →</a><button id="advance" hidden>Next example →</button></div>
+</section></div></div>
 <div class="wrap impact">
-<div><strong>0 <small>downtime</small></strong><span>Two applications moved to Tomcat</span></div>
-<div><strong>182</strong><span>WebLogic processors retired</span></div>
-<div><strong>5+ <small>years</small></strong><span>Fintech, e-commerce and healthcare</span></div>
-</div>
-<section class="wrap" id="projects">
-<p class="eyebrow">01 / Selected work</p>
-<h2>Engineering demos<span>.</span></h2>
-<div class="labs">
-<article class="lab">
-<div class="labhead"><p class="eyebrow">Distributed systems</p><h3>Relay</h3>
-<p>What happens if an inventory update succeeds but the reply gets lost? Follow three writes and a retry between two services.</p></div>
-<div class="panel" id="flow">
-<div class="row small"><span>Delivery trace</span><span id="count">0 / 4</span></div>
-<div class="diagram">
-<div>Source<b id="source">—</b></div><i></i><div>Worker<b id="bus">Ready</b></div><i></i><div>Replica<b id="replica">—</b></div></div>
-<div class="marks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<p id="story" aria-live="polite">Follow the retry in the sample inventory service.</p>
-<div class="actions"><button id="back" disabled>Back</button><button id="step">Send update</button></div>
-</div>
-<div class="row end"><span>Python · SQLite · HTTP</span><a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/relay">Source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
-</article>
-<article class="lab">
-<div class="labhead"><p class="eyebrow">Applied machine learning</p><h3>Triage</h3>
-<p>Try a support ticket. A small classifier suggests a team or asks for human review. Your text stays in the browser.</p></div>
-<div class="panel light">
-<label class="small" for="question">Ticket description</label>
-<input id="question" value="Card charged twice" maxlength="300" autocomplete="off">
-<div class="chips"><button data-ticket="Card charged twice">Payment</button><button data-ticket="Database disk full">Storage</button><button data-ticket="Order a new desk">Off topic</button></div>
-<div aria-live="polite"><strong id="team">Local model</strong><p id="reason"></p><p id="evidence"></p></div>
-</div>
-<div class="row end"><span>Python · scikit-learn · TF-IDF</span><a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/triage">Source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
-</article>
-</div>
-<p class="note">Both demos use synthetic data. Relay replays a tested failure scenario. Triage runs the trained model locally. In a 12-ticket challenge, it suggested eight routes, six correct, and deferred four.</p>
-<noscript>Enable JavaScript to try the demos. The source links and example reports work without it.</noscript>
-<article class="farm"><div><p class="eyebrow">Karnataka, India &nbsp; / &nbsp; ಕನ್ನಡ + English</p><h3>Raita Mitra</h3>
-<p>Which buyer leaves a farmer with more after transport? Sante compares two offers. Raita helps farmers find local market reports, district weather bulletins and Kannada support.</p>
-<div class="actions"><a class="primary" href="farmers/#sante">Compare offers →</a><a href="farmers/#raita">Ask a question →</a></div>
-<details><summary>How the two tools work</summary><p>The public calculator uses manually entered quotes. The companion Java coordinator checks multiple local buyer services in parallel and excludes stale quotes. The browser guide matches phrases locally using the same approach as the Python LangGraph workflow.</p>
-<a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/sante">Java source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a> &nbsp; <a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/raita">LangGraph source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></details></div>
-<div class="field"><span lang="kn">ರೈತ ಮಿತ್ರ</span><img src="farmers/fields.svg" width="440" height="160" alt=""></div></article>
-</section>
-<section class="wrap" id="experience">
-<p class="eyebrow">02 / Experience</p>
-<h2>Production work<span>.</span></h2>
-<article class="job"><div><span class="small">2025 – present</span><h3>Credit Acceptance</h3><p>Software Development Engineer II</p></div><div><p>I coordinated the move from WebLogic to Tomcat across roughly ten teams. We replaced messaging and connection pools in stages, then switched over two applications with zero downtime.</p><p>I built two-way synchronization between legacy services and PostgreSQL. When traffic moved back, the old service could reuse existing credit reports. Idempotent consumers protected against duplicate writes.</p><p>I built a Claude agent that combines deal data with pricing rules to suggest a strategy for each application.</p><strong>Java · AWS · SQS · PostgreSQL</strong></div></article>
-<article class="job"><div><span class="small">2022 – 2023</span><h3>Flipkart (Walmart Group)</h3><p>Software Development Engineer</p></div><div><p>I worked on search ranking, filtering and sorting, and built a shopping service that let customers assemble grocery orders from a list.</p><p>I also built a feedback platform that processed more than 500,000 events a day, giving product teams a way to identify recurring issues.</p><strong>Spring Boot · Hibernate · Event processing</strong></div></article>
-<article class="job"><div><span class="small">2020 – 2022</span><h3>Philips</h3><p>Software Engineer</p></div><div><p>I developed diagnostic reporting infrastructure in C++ and built a service that tailored application settings to regional requirements.</p><p>As an intern, I built a utility to update DICOM codes so older data could move between systems more easily.</p><strong>C++ · DICOM · Healthcare systems</strong></div></article>
-<article class="job"><div><span class="small">2023 – 2024</span><h3>University of Utah</h3><p>MS in Computer Science</p></div><div><p>I studied distributed systems, operating systems and algorithms, and worked as a teaching assistant for senior capstone and data analysis courses.</p><strong>Salt Lake City, Utah</strong></div></article>
+<a href="work/feedback.html"><strong>500K+ <small>daily</small></strong><span>Feedback events at Flipkart ↗</span></a>
+<a href="#orchestration"><strong>40% <small>faster</small></strong><span>Credit evaluation with AWS Step Functions ↓</span></a>
+<a href="work/commerce.html"><strong>35% <small>higher</small></strong><span>Engagement with shopping search ↗</span></a>
+</div></div></div>
 
+<main class="content">
+<section class="wrap career" id="experience">
+<p class="eyebrow">5+ years &nbsp; / &nbsp; Fintech, commerce &amp; healthcare</p>
+<h2>Engineering experience<span>.</span></h2>
+<div class="timeline"><nav class="jump" aria-label="Jump to role">
+<a href="#credit"><small>2025 – Present</small>Credit Acceptance</a>
+<a href="#ai"><small>Credit Acceptance</small>Applied AI</a><a href="#systems"><small>Credit Acceptance</small>Distributed systems</a><a href="#leadership"><small>Credit Acceptance</small>Leadership</a><a href="#intern"><small>2024 · Internship</small>Credit Acceptance</a>
+<a href="#flipkart"><small>2022 – 2023</small>Flipkart</a>
+<a href="#philips"><small>2020 – 2022</small>Philips</a>
+</nav><div class="positions"><article class="role" id="credit">
+<div class="employer"><p class="small">Jan 2025 – present</p><h3>Credit Acceptance</h3><b>Software Development Engineer II</b><p>Seattle, WA</p><p class="stack">Java · Spring Boot · AWS · Oracle · PostgreSQL · SQS · Python · LangGraph · Claude</p></div>
+<div class="stories"><div id="ai"><p class="eyebrow">Applied AI &nbsp; / &nbsp; Credit Acceptance</p><h3>AI for pricing and support</h3><article class="caseitem" id="pricing"><h4>Recommending a deal strategy</h4><p>I built a service that evaluates deal attributes against pricing rules and a Claude agent that recommends a strategy. Explicit rules let engineers test which options are available independently of the model’s wording.</p><a href="work/pricing.html">Walk through a rule change →</a></article>
+<article class="caseitem" id="triage"><h4>Finding the right team for a support ticket</h4><p>Our team received roughly 80 tickets a week. I built a Python and LangGraph workflow to collect evidence from Dynatrace traces and read-only database queries. Claude suggests an owner. I first ran it in shadow mode, then added engineer approval before reassignment.</p><a href="work/triage.html">Follow a ticket through review →</a></article>
+</div>
+<div id="systems"><p class="eyebrow">Distributed systems</p><h3>Credit services and data consistency</h3>
+<article class="caseitem" id="rollback"><h4>Keeping credit checks from running twice</h4><p>A dealer can change a co-signer while an application is in progress. I used SQS FIFO to order changes by application and made consumers check for an existing report before processing retries. Two-way synchronization let either service reuse the report.</p><a href="work/rollback.html">Trace a change in both directions →</a></article><article class="caseitem" id="latency"><h4>Keeping credit requests moving during provider outages</h4><p>I separated temporary failures from invalid requests, added backoff and used circuit breakers to limit calls to struggling providers. I also checked for a prior result before repeating a request.</p><a href="work/credit.html">Explore the retry decisions →</a></article><article class="caseitem" id="schema"><h4>Adding a credit attribute in one place</h4><p>Adding one credit attribute used to touch four tables. I consolidated roughly 30 Oracle tables into three PostgreSQL tables, kept the stable fields relational and moved variable attributes into JSONB. A new attribute could then be added through a single configuration change.</p><a href="work/schema.html">Compare the data models →</a></article></div>
+<div id="leadership"><p class="eyebrow">Technical leadership</p><article class="caseitem" id="platform"><h4>Coordinating a zero-downtime release across teams</h4><p>I coordinated the move from WebLogic to Tomcat across roughly ten teams. We tested sessions, database connections and message delivery separately before cutover. The migration retired <strong>182 WebLogic processors</strong> across production, QA and test.</p><a href="work/migration.html">See the cutover plan →</a></article></div><details class="story" id="operations"><summary>A service that could fail on its next deployment</summary><div><p>A service used during vehicle selection still referenced a retired JMS queue. It had been running for years without a deployment, so the dependency was easy to miss. I updated the integration, validated the service in QA and worked with DevOps to replace a manual deployment with an automated pipeline.</p></div></details><details class="story" id="freeze"><summary>Recovering from a frozen credit report</summary><div><p>Dealers had to re-enter application details when a credit freeze interrupted a request. I changed the flow so they could resume on the same page after the freeze was lifted. To assess the change, I compared support incidents from the five weeks before release with the three weeks after it.</p></div></details></div></article>
+<article class="role" id="intern">
+<div class="employer"><p class="small">May – Aug 2024</p><h3>Credit Acceptance</h3><b>Software Engineering Intern</b><p class="stack">AWS Step Functions · Microservices</p></div>
+<div class="stories"><details class="story" id="orchestration" open><summary>Orchestrating credit decisions on AWS</summary><div><p>I built a microservice using AWS Step Functions to coordinate credit evaluation steps that previously ran through FICO orchestration. The change made credit evaluation <strong>40% faster</strong>.</p></div></details></div></article>
+<article class="role" id="flipkart">
+<div class="employer"><p class="small">Feb 2022 – Jul 2023</p><h3>Flipkart <small>(Walmart Group)</small></h3><b>Software Development Engineer</b><p>Bengaluru, India</p><p class="stack">Java · Spring Boot · Hibernate</p></div>
+<div class="stories"><details class="story" id="search" open><summary>Helping shoppers find and buy a full grocery list</summary><div><p>I worked on search ranking, sorting and filtering for millions of shoppers. We saw <strong>35% higher engagement</strong> and a <strong>10% improvement in query relevance</strong>.</p>
+<p>Grocery shopping introduced a different problem. Customers often arrived with an entire list. I designed and built a Spring Boot service that let them assemble the order from that list, keeping their progress across individual product searches.</p><a href="work/commerce.html">Read about list-based shopping →</a></div></details><article class="caseitem" id="feedback"><h4>500,000+ customer feedback events a day</h4><p>I built a real-time feedback platform that helped product teams spot problems recurring across customer sessions. Support tickets fell by <strong>13%</strong> during this work.</p><a href="work/feedback.html">Explore how feedback informed product work →</a></article>
+</div></article>
+<article class="role" id="philips">
+<div class="employer"><p class="small">Aug 2020 – Feb 2022</p><h3>Philips</h3><b>Software Engineer</b><p>Bengaluru, India</p><p class="stack">C++ · Diagnostic reporting · DICOM</p></div>
+<div class="stories"><details class="story" id="diagnostics" open><summary>Making diagnostic reporting more reliable</summary><div><p>I developed production reporting infrastructure in C++. Recurring production issues fell by 5%, and I received the <strong>Engineering Excellence Award</strong> for this work.</p>
+<p>I also built a service that applied regional settings automatically. Configuration issues fell by 15%. In prototype testing, engagement rose by 20%.</p></div></details><details class="story" id="dicom" open><summary>Software Developer Intern · Feb – Aug 2020</summary><div><p>I built a conversion utility to modernize DICOM codes and improve compatibility between systems. It cut conversion time by <strong>90%</strong> and earned the Best Intern Project award.</p></div></details></div></article>
+</div></div></section>
+<section class="wrap career" id="education"><p class="eyebrow">Education &amp; teaching</p>
+<article class="role"><div class="employer"><p class="small">Aug 2023 – Dec 2024</p><h3>University of Utah</h3><p>Salt Lake City, UT</p></div><div class="stories"><h4>MS in Computer Science</h4>
+<p>I studied distributed systems, operating systems, computer architecture and graduate algorithms. As a teaching assistant, I worked with students in Senior Capstone I and II and Foundations of Data Analysis.</p></div></article>
 </section>
-<section class="wrap" id="tools"><p class="eyebrow">03 / Open source</p><h2>Tools for communities<span>.</span></h2>
-<p class="note">Each example opens a worked report with synthetic inputs.</p>
-<div class="tools">
-<article><p class="topic">Food recovery · Optimization</p><h3>FoodBridge</h3><p>See which pickups must leave first and how much delay each route can absorb.</p><a href="https://github.com/chandannarayanappa/foodbridge">Source on GitHub</a><a href="examples/foodbridge.html">View FoodBridge example →</a></article>
-<article><p class="topic">Web accessibility · CI</p><h3>AccessCheck</h3><p>Group recurring accessibility findings across a folder of HTML pages and locate the first occurrence of each issue.</p><a href="https://github.com/chandannarayanappa/accesscheck">Source on GitHub</a><a href="examples/accesscheck.html">View AccessCheck example →</a></article>
-<article><p class="topic">Disaster preparedness</p><h3>ReliefMesh</h3><p>Match shortages to surplus at other sites and see which quantities still need an outside source.</p><a href="https://github.com/chandannarayanappa/reliefmesh">Source on GitHub</a><a href="examples/reliefmesh.html">View ReliefMesh example →</a></article>
-<article><p class="topic">Civic transparency</p><h3>CivicLens</h3><p>Rank spending differences by impact and flag spending in categories with no approved budget.</p><a href="https://github.com/chandannarayanappa/civiclens">Source on GitHub</a><a href="examples/civiclens.html">View CivicLens example →</a></article>
-<article><p class="topic">Climate planning</p><h3>CarbonWise</h3><p>Check whether a proposed change reaches a reduction goal and see how much more needs to change.</p><a href="https://github.com/chandannarayanappa/carbonwise">Source on GitHub</a><a href="examples/carbonwise.html">View CarbonWise example →</a></article>
-<article><p class="topic">Education access</p><h3>LearnEqual</h3><p>Build a lesson from resources that fit a single time budget, language, format and connectivity requirement.</p><a href="https://github.com/chandannarayanappa/learnequal">Source on GitHub</a><a href="examples/learnequal.html">View LearnEqual example →</a></article>
-</div></section>
-</main>
-<footer id="contact"><div class="wrap"><p class="eyebrow">04 / Contact</p><h2>Let’s talk systems<span>.</span></h2>
+<div class="wrap lablink" id="projects"><a href="projects.html">Explore my independent projects and interactive demos →</a></div>
+</main><footer id="contact"><div class="wrap"><p class="eyebrow">Contact</p><h2>Get in touch<span>.</span></h2>
 <p>I’m based in Seattle and interested in backend infrastructure, reliability and applied AI.</p>
 <div class="actions"><a class="primary" href="https://www.linkedin.com/in/chandannarayanappa/">Connect on LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a><a href="Chandan-Narayanappa.pdf" download>Download résumé ↓</a><a href="https://github.com/chandannarayanappa">GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
 <div class="row foot"><span>Chandan Narayanappa</span><a href="#top">Back to top ↑</a></div></div></footer>

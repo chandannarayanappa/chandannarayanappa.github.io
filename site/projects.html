@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chandan Narayanappa, Seattle software engineer working on distributed systems and applied AI. Experience at Credit Acceptance, Flipkart (Walmart Group) and Philips.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Independent projects — Chandan Narayanappa</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="demos.js"></script>
+<link rel="stylesheet" href="scale.css">
+<script src="scale.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="night"><header><div class="wrap bar">
+<a class="logo" href="index.html" aria-label="Chandan Narayanappa home"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a>
+<nav aria-label="Portfolio"><a href="index.html#experience">Experience</a><a href="index.html#education">Education</a><a href="#contact">Contact</a></nav>
+<a class="outline cv" href="Chandan-Narayanappa.pdf" download>Résumé ↓</a></div></header>
+</div><main id="main"><div class="wrap return"><a href="index.html#experience">← Back to experience</a></div><section class="wrap" id="projects"><p class="eyebrow">Independent projects</p><h1>Try the tools<span>.</span></h1><article class="farm"><div><p class="eyebrow">Karnataka, India &nbsp; / &nbsp; ಕನ್ನಡ + English</p><h3>Raita Mitra</h3>
+<p>Which buyer leaves a farmer with more after transport? Sante compares two offers. Raita helps farmers find local market reports, district weather bulletins and Kannada support.</p>
+<div class="actions"><a class="primary" href="farmers/#sante">Compare offers →</a><a href="farmers/#raita">Ask a question →</a></div>
+<details><summary>How the two tools work</summary><p>The public calculator uses manually entered quotes. The companion Java coordinator checks multiple local buyer services in parallel and excludes stale quotes. The browser guide matches phrases locally using the same approach as the Python LangGraph workflow.</p>
+<a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/sante">Java source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a> &nbsp; <a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/raita">LangGraph source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></details></div>
+<div class="field"><span lang="kn">ರೈತ ಮಿತ್ರ</span><img src="farmers/fields.svg" width="440" height="160" alt=""></div></article>
+<div class="labs">
+<article class="lab">
+<div class="labhead"><p class="eyebrow">Distributed systems</p><h3>Relay</h3>
+<p>What happens if an inventory update succeeds but the reply gets lost? Follow three writes and a retry between two services.</p></div>
+<div class="panel" id="flow">
+<div class="row small"><span>Delivery trace</span><span id="count">0 / 4</span></div>
+<div class="diagram">
+<div>Source<b id="source">—</b></div><i></i><div>Worker<b id="bus">Ready</b></div><i></i><div>Replica<b id="replica">—</b></div></div>
+<div class="marks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<p id="story" aria-live="polite">Follow the retry in the sample inventory service.</p>
+<div class="actions"><button id="back" disabled>Back</button><button id="step">Send update</button></div>
+</div>
+<div class="row end"><span>Python · SQLite · HTTP</span><a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/relay">Source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+</article>
+<article class="lab">
+<div class="labhead"><p class="eyebrow">Applied machine learning</p><h3>Triage</h3>
+<p>Try a support ticket. A small classifier suggests a team or asks for human review. Your text stays in the browser.</p></div>
+<div class="panel light">
+<label class="small" for="question">Ticket description</label>
+<input id="question" value="Card charged twice" maxlength="300" autocomplete="off">
+<div class="chips"><button data-ticket="Card charged twice">Payment</button><button data-ticket="Database disk full">Storage</button><button data-ticket="Order a new desk">Off topic</button></div>
+<div aria-live="polite"><strong id="team">Local model</strong><p id="reason"></p><p id="evidence"></p></div>
+</div>
+<div class="row end"><span>Python · scikit-learn · TF-IDF</span><a href="https://github.com/chandannarayanappa/chandannarayanappa.github.io/tree/main/projects/triage">Source<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+</article>
+</div>
+<p class="note">Both demos use synthetic data. Relay replays a tested failure scenario. Triage runs the trained model locally. In a 12-ticket challenge, it suggested eight routes, six correct, and deferred four.</p>
+<noscript>Enable JavaScript to try the demos. The source links and example reports work without it.</noscript>
+<div class="tools featured"><article><p class="topic">Food recovery · Optimization</p><h3>FoodBridge</h3><p>See which pickups must leave first and how much delay each route can absorb.</p><a href="https://github.com/chandannarayanappa/foodbridge">Source on GitHub</a><a href="examples/foodbridge.html">View FoodBridge example →</a></article><article><p class="topic">Web accessibility · CI</p><h3>AccessCheck</h3><p>Group recurring accessibility findings across a folder of HTML pages and locate the first occurrence of each issue.</p><a href="https://github.com/chandannarayanappa/accesscheck">Source on GitHub</a><a href="examples/accesscheck.html">View AccessCheck example →</a></article></div><details id="tools" class="rest"><summary>Explore four more open-source tools</summary><div class="tools"><article><p class="topic">Disaster preparedness</p><h3>ReliefMesh</h3><p>Match shortages to surplus at other sites and see which quantities still need an outside source.</p><a href="https://github.com/chandannarayanappa/reliefmesh">Source on GitHub</a><a href="examples/reliefmesh.html">View ReliefMesh example →</a></article><article><p class="topic">Civic transparency</p><h3>CivicLens</h3><p>Rank spending differences by impact and flag spending in categories with no approved budget.</p><a href="https://github.com/chandannarayanappa/civiclens">Source on GitHub</a><a href="examples/civiclens.html">View CivicLens example →</a></article><article><p class="topic">Climate planning</p><h3>CarbonWise</h3><p>Check whether a proposed change reaches a reduction goal and see how much more needs to change.</p><a href="https://github.com/chandannarayanappa/carbonwise">Source on GitHub</a><a href="examples/carbonwise.html">View CarbonWise example →</a></article><article><p class="topic">Education access</p><h3>LearnEqual</h3><p>Build a lesson from resources that fit a single time budget, language, format and connectivity requirement.</p><a href="https://github.com/chandannarayanappa/learnequal">Source on GitHub</a><a href="examples/learnequal.html">View LearnEqual example →</a></article></div></details></section></main><footer id="contact"><div class="wrap"><p class="eyebrow">Contact</p><h2>Get in touch<span>.</span></h2>
+<p>I’m based in Seattle and interested in backend infrastructure, reliability and applied AI.</p>
+<div class="actions"><a class="primary" href="https://www.linkedin.com/in/chandannarayanappa/">Connect on LinkedIn<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a><a href="Chandan-Narayanappa.pdf" download>Download résumé ↓</a><a href="https://github.com/chandannarayanappa">GitHub<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" class="arrow"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 13 13 3M4 3h9v9"/></svg></a></div>
+<div class="row foot"><span>Chandan Narayanappa</span><a href="#top">Back to top ↑</a></div></div></footer>
+</body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When traffic returned to the old service, dealers could pick up where they left off.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ordering events and preventing duplicate credit checks · Chandan Narayanappa</title>
+<link rel="stylesheet" href="../style.css">
+
+
+<script defer src="../walk.js"></script><link rel="stylesheet" href="../scale.css">
+<script src="../scale.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="night"><div class="wrap bar"><a class="logo" href="../"><svg width="28" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M0 16 12 3h8L8 16l12 13h-8zM13 16 25 3h7L20 16l12 13h-7z"/></svg>CN</a><a href="../index.html#rollback">← Experience</a><a class="cv outline" href="../Chandan-Narayanappa.pdf" download>Résumé ↓</a></div></header>
+<main id="main" class="essay wrap"><p class="eyebrow">Distributed systems &nbsp; / &nbsp; Credit Acceptance</p>
+<h1>Ordering events and preventing duplicate credit checks</h1><p class="lead">A dealer can change a co-signer while a credit application is active. I built a two-way event flow to keep both services up to date and let them reuse existing reports.</p><p class="by">Chandan Narayanappa &nbsp; · &nbsp; Oracle · Amazon SQS · PostgreSQL</p>
+<h2>One application, two possible writers</h2><p>During a credit platform migration, a dealer could add or remove a co-signer while an application was still active. If we switched traffic back after a new service had processed a change, the legacy system could have an outdated view. It might even request another credit report.</p><h2>Design for the return trip</h2><p>I pushed for synchronization in both directions. I built the reverse path so changes made through the legacy system could reach PostgreSQL. In the other direction, the legacy system received updates from the new service. That let us move traffic in stages without treating the first cutover as final.</p><figure class="walk both"><figcaption>Illustrative walkthrough</figcaption><div><span><a href="#step0" data-i="0">New service</a></span><span><a href="#step1" data-i="1">Ordered changes</a></span><span><a href="#step2" data-i="2">Legacy service</a></span></div><section aria-live="polite"><p id="step0"><b>01 / New service</b>A dealer adds a co-signer. The new service saves the change and the associated credit report.</p><p id="step1"><b>02 / Ordered changes</b>SQS orders events by application. If the same event arrives again, the consumer checks for an existing request before writing.</p><p id="step2"><b>03 / Legacy service</b>The legacy service can reuse the report when traffic moves back. Changes made there also travel back to the new service.</p></section></figure>
+<h2>Ordering and retries solve different problems</h2><p>I grouped messages by application so related changes traveled together. Consumers checked for existing requests before applying a replay. Grouping protects the sequence within a stream. An idempotency check protects against a message arriving twice. Neither makes two independent writers agree instantly.</p><h2>What happened during rollback</h2><p>We had shifted roughly 20% of traffic when an upstream issue forced us to return to the old service. The synchronized records let the old path reuse reports already obtained by the new service. The design paid off on the exact day we had to reverse course.</p>
+<aside id="note"><p class="eyebrow">Engineering note</p><p>Before a migration, pick one record that can change during rollout. Walk it through a write, a delayed message, a retry and a traffic reversal. At each step, ask which version a returning user would see.</p></aside>
+<a class="next" href="../index.html#rollback">Back to experience →</a><a href="../#contact">Contact me →</a></main></body></html>
