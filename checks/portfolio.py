@@ -14,11 +14,11 @@ with sync_playwright() as pw:
   t.goto(Path('site/index.html').resolve().as_uri())
   assert t.evaluate('document.documentElement.scrollWidth')<=width
   t.click('[data-stage="1"]')
-  assert t.inner_text('#suggestion') == 'Other team'
+  assert t.text_content('#suggestion') == 'Other team'
   t.click('[data-stage="2"]')
-  assert t.inner_text('#decision') == 'Investigate'
+  assert t.text_content('#decision') == 'Investigate'
   t.click('#advance')
-  assert t.inner_text('#suggestion') == 'Our team'
+  assert t.text_content('#suggestion') == 'Our team'
   t.click('a.primary')
   t.wait_for_url('**/index.html#experience')
   t.click('#pricing a')
